@@ -40,7 +40,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```
 app/          # Next.js App Router (layout, pages, global styles)
-components/   # UI sections (Hero, Services, Team, Gallery, Contact, ...)
+components/   # UI sections (Hero, Services, Gallery, Clients, Contact, ...)
 lib/          # Shared constants and data
 public/       # Static assets
 scripts/      # Build/utility scripts

@@ -11,18 +11,28 @@ const config: Config = {
     extend: {
       colors: {
         green: {
+          deep: "#14503A",
           primary: "#1F6B4A",
           accent: "#3E9D78",
+          light: "#6FC2A0",
+        },
+
+        brass: {
+          DEFAULT: "#C8A24A",
+          soft: "#E0C484",
+          deep: "#8E6F26",
         },
         sage: "#9DBBAA",
         sand: "#E7DCC7",
         dark: {
-          bg: "#0F1714",
-          surface: "#16211D",
+          bg: "#0A1210",
+          surface: "#101A16",
+          raised: "#16221D",
         },
         light: {
-          bg: "#F3EFE7",
-          surface: "#FBF8F2",
+          bg: "#F4F1EA",
+          surface: "#FBF9F4",
+          raised: "#FFFFFF",
         },
       },
       fontFamily: {
@@ -33,10 +43,20 @@ const config: Config = {
       maxWidth: {
         container: "1400px",
       },
+      letterSpacing: {
+        eyebrow: "0.32em",
+      },
       boxShadow: {
         glow: "0 0 45px rgba(62,157,120,0.18)",
         "glow-lg": "0 0 70px rgba(62,157,120,0.24)",
+        brass: "0 0 40px rgba(200,162,74,0.20)",
         soft: "0 18px 50px -20px rgba(31,90,63,0.30)",
+        panel: "0 1px 0 0 rgba(255,255,255,0.05) inset, 0 20px 50px -28px rgba(8,20,16,0.55)",
+        lift: "0 28px 70px -30px rgba(8,20,16,0.60)",
+      },
+      transitionTimingFunction: {
+        "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "in-out-soft": "cubic-bezier(0.21, 0.47, 0.32, 0.98)",
       },
       keyframes: {
         marquee: {
@@ -50,6 +70,10 @@ const config: Config = {
         "spin-slow": {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
+        },
+        "spin-rev": {
+          "0%": { transform: "rotate(360deg)" },
+          "100%": { transform: "rotate(0deg)" },
         },
         "glow-pulse": {
           "0%, 100%": { boxShadow: "0 0 20px rgba(62,157,120,0.25)" },
@@ -75,9 +99,14 @@ const config: Config = {
           "0%": { transform: "translateX(-130%)" },
           "100%": { transform: "translateX(130%)" },
         },
-        "spin-rev": {
-          "0%": { transform: "rotate(360deg)" },
-          "100%": { transform: "rotate(0deg)" },
+
+        "gradient-pan": {
+          "0%, 100%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
+        },
+        "ring-pulse": {
+          "0%": { transform: "scale(0.92)", opacity: "0.55" },
+          "70%, 100%": { transform: "scale(1.25)", opacity: "0" },
         },
       },
       animation: {
@@ -91,6 +120,8 @@ const config: Config = {
         float: "float 6s ease-in-out infinite",
         "float-slow": "float-slow 8s ease-in-out infinite",
         shimmer: "shimmer 3s ease-in-out infinite",
+        "gradient-pan": "gradient-pan 9s ease-in-out infinite",
+        "ring-pulse": "ring-pulse 2.8s ease-out infinite",
       },
     },
   },

@@ -1,14 +1,15 @@
 export const SITE = {
   name: "Matrix Events & Marketing",
   parent: "A Unit of Infinity Ventures",
-  url: "www.matrixevent.in", // display string (no protocol)
-  // Canonical origin used by metadata, sitemap, robots, JSON-LD.
+  url: "www.matrixevent.in",
+
   canonical: "https://www.matrixevent.in",
   ogImage: "/og.png",
   icon: "/logo-mark.png",
-  locale: "en_US",
+  locale: "en_IN",
+  foundedYear: 2023,
   tagline: "We Make Events Happen.",
-  // SEO title (50–60 chars) + description (110–160 chars).
+
   title: "Matrix Events & Marketing | We Make Events Happen",
   description:
     "Lucknow-based event management and marketing company. 100+ events, trusted by India's top brands. A unit of Infinity Ventures.",
@@ -38,21 +39,17 @@ export const SITE = {
     "3rd & 4th Floor, 1/42, Vijayant Khand, Gomti Nagar, Lucknow – 226010",
 } as const;
 
-// Absolute hrefs ("/#...") so the nav works from any route (e.g. /ecosystem),
-// not just the home page.
 export const NAV_LINKS = [
-  { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "Clients", href: "/#clients" },
-  { label: "Team", href: "/#team" },
-  { label: "Ecosystem", href: "/ecosystem" },
-  { label: "Contact", href: "/#contact" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "services", label: "Services", href: "/#services" },
+  { id: "process", label: "Process", href: "/#process" },
+  { id: "work", label: "Work", href: "/#work" },
+  { id: "clients", label: "Clients", href: "/#clients" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ];
 
-/**
- * Ecosystem — the family of brands Matrix Events belongs to.
- * NOTE: sibling-brand blurbs are placeholders — adjust to real positioning.
- */
+export const ECOSYSTEM_LINK = { label: "Ecosystem", href: "/ecosystem" };
+
 export const ECOSYSTEM = {
   parent: "Infinity Ventures",
   intro:
@@ -92,7 +89,7 @@ export const ECOSYSTEM = {
 
 export const STATS = [
   { value: 100, suffix: "+", label: "Events" },
-  { value: 8, suffix: "+", label: "Years Experience" },
+  { value: 8, suffix: "+", label: "Years Combined Experience" },
   { value: 15, suffix: "+", label: "Brand Partners" },
   { value: 2, suffix: "", label: "Core Verticals" },
 ];
@@ -101,7 +98,8 @@ export const SERVICES = [
   {
     title: "Event Management",
     tag: "01 / Production",
-    rotate: -3,
+    summary:
+      "End-to-end delivery — from the floor plan and the build to the crew who run the room on the day.",
     items: [
       "Event & Expo Management",
       "Wedding Production & Hospitality",
@@ -119,7 +117,8 @@ export const SERVICES = [
   {
     title: "Marketing Services",
     tag: "02 / Growth",
-    rotate: 2,
+    summary:
+      "The reach around the event — campaigns, activations and the content that keeps the brand visible after teardown.",
     items: [
       "Marketing Campaign Planning & Curation",
       "On Ground Activations (Canopies, Desks)",
@@ -135,7 +134,34 @@ export const SERVICES = [
   },
 ] as const;
 
-// Client logos: text-based SVGs generated locally in /public/clients
+export const PROCESS = [
+  {
+    step: "01",
+    title: "Brief & Discovery",
+    body: "We map the objective, audience, budget and the non-negotiables before a single vendor is called.",
+  },
+  {
+    step: "02",
+    title: "Concept & Curation",
+    body: "Creative direction, floor plan, production design and a fully costed plan you can sign off on.",
+  },
+  {
+    step: "03",
+    title: "Vendors & Manpower",
+    body: "Crew, hostesses, security, housekeeping and AV — sourced, briefed and rostered against the run sheet.",
+  },
+  {
+    step: "04",
+    title: "On-Ground Execution",
+    body: "A dedicated supervisor per zone, one point of contact for you, and live problem-solving on the floor.",
+  },
+  {
+    step: "05",
+    title: "Wrap & Report",
+    body: "Teardown, vendor settlement, and a post-event report covering footfall, spend and what to repeat.",
+  },
+] as const;
+
 export const CLIENTS = [
   { name: "Decathlon", file: "decathlon", color: "#0082C3" },
   { name: "FICCI FLO", file: "ficci-flo", color: "#C8102E" },
@@ -153,57 +179,48 @@ export const CLIENTS = [
   { name: "Repertwhar Festival", file: "repertwhar", color: "#0F766E" },
 ];
 
-export const TEAM = [
-  {
-    name: "Sahil Muhib",
-    role: "Founder & Marketing Lead",
-    image: "/team/sahil.jpg",
-    rotate: -4,
-    gradient: "from-emerald-500/20 to-teal-700/10",
-  },
-  {
-    name: "Sultan Khan",
-    role: "Co-founder & Operations Lead",
-    image: "/team/sultan.jpg",
-    rotate: 3,
-    gradient: "from-cyan-500/20 to-emerald-700/10",
-  },
-  {
-    name: "Abhinav Tripathi",
-    role: "Finance Lead",
-    image: "/team/abhinav.jpg",
-    rotate: -2,
-    gradient: "from-teal-500/20 to-green-700/10",
-  },
-  {
-    name: "Pratham Nigam",
-    role: "Social Media Lead",
-    image: "/team/pratham.jpg",
-    rotate: 4,
-    gradient: "from-lime-500/15 to-emerald-700/10",
-  },
-];
-
 export const MISSION =
   "To become a trusted and innovative leader in event management and manpower solutions — delivering exceptional experiences that elevate brands and create lasting impressions.";
 
 export const ABOUT_IMAGE =
-  "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80";
+  "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=80";
 
-// Event gallery — Unsplash placeholders (swap with real shoot photos)
-const U = (id: string, w = 800) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+const U = (id: string, w = 1000) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
 
 export const GALLERY = [
-  { src: U("1501281668745-f7f57925c3b4"), caption: "Live Concert", rotate: -3 },
-  { src: U("1540575467063-178a50c2df87"), caption: "Corporate Expo", rotate: 2 },
-  { src: U("1511795409834-ef04bbd61622"), caption: "Brand Activation", rotate: -2 },
-  { src: U("1530103862676-de8c9debad1d"), caption: "Festival Stage", rotate: 3 },
-  { src: U("1505236858219-8359eb29e329"), caption: "Product Launch", rotate: -3 },
-  { src: U("1519225421980-715cb0215aed"), caption: "Wedding Production", rotate: 2 },
+  {
+    src: U("1501281668745-f7f57925c3b4"),
+    caption: "Live Concert",
+    kind: "Stage & Production",
+  },
+  {
+    src: U("1540575467063-178a50c2df87"),
+    caption: "Corporate Expo",
+    kind: "Expo & Stalls",
+  },
+  {
+    src: U("1511795409834-ef04bbd61622"),
+    caption: "Brand Activation",
+    kind: "On-Ground",
+  },
+  {
+    src: U("1530103862676-de8c9debad1d"),
+    caption: "Festival Stage",
+    kind: "Stage & Production",
+  },
+  {
+    src: U("1505236858219-8359eb29e329"),
+    caption: "Product Launch",
+    kind: "Launch",
+  },
+  {
+    src: U("1519225421980-715cb0215aed"),
+    caption: "Wedding Production",
+    kind: "Hospitality",
+  },
 ];
 
-// Lucknow / Gomti Nagar maps embed + open link
 export const MAPS_EMBED =
   "https://www.google.com/maps?q=Vijayant+Khand,+Gomti+Nagar,+Lucknow&output=embed";
 export const MAPS_LINK =

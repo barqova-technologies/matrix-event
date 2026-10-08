@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Ecosystem from "@/components/Ecosystem";
@@ -20,10 +21,10 @@ export default function EcosystemPage() {
   return (
     <>
       <Navbar />
-      {/* pt clears the fixed navbar */}
-      <main className="min-h-screen pt-24">
+
+      <main className="min-h-screen pt-28">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
-          <a
+          <Link
             href="/"
             className="link-underline inline-flex items-center gap-2 font-label text-sm uppercase tracking-wide text-muted transition-colors hover:text-green-accent"
           >
@@ -41,7 +42,7 @@ export default function EcosystemPage() {
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
             Back to site
-          </a>
+          </Link>
         </div>
         <Ecosystem />
       </main>

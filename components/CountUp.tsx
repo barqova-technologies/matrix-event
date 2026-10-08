@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
+import { useInView, useReducedMotion } from "framer-motion";
 
 export default function CountUp({
   value,
@@ -13,11 +13,16 @@ export default function CountUp({
   duration?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
+  const started = useRef(false);
   const inView = useInView(ref, { once: true, margin: "-60px" });
-  const [n, setN] = useState(0);
+  const reduceMotion = useReducedMotion();
+
+  const [n, setN] = useState(value);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || reduceMotion || started.current) return;
+    started.current = true;
+
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
@@ -28,7 +33,7 @@ export default function CountUp({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, value, duration]);
+  }, [inView, value, duration, reduceMotion]);
 
   return <span ref={ref}>{`${n}${suffix}`}</span>;
 }

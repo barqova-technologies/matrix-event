@@ -1,7 +1,6 @@
 "use client";
 
 import { SERVICES } from "@/lib/constants";
-import PinCard from "./PinCard";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -16,32 +15,51 @@ export default function Services() {
           index="02"
           label="What We Do"
           title="Two Verticals. One Standard."
+          lead="Everything below is delivered in-house or by vendors we have worked with before. No subcontracting the relationship."
         />
 
-        <div className="mt-16 grid gap-10 md:grid-cols-2 md:gap-8">
+        <div className="mt-16 grid gap-6 lg:grid-cols-2 lg:gap-8">
           {SERVICES.map((svc, i) => (
             <Reveal key={svc.title} delay={i * 0.1}>
-              <PinCard rotate={svc.rotate} className="h-full p-7 sm:p-9">
-                <span className="font-label text-xs uppercase tracking-[0.3em] text-green-accent">
-                  {svc.tag}
-                </span>
-                <h3 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">
-                  {svc.title}
-                </h3>
-                <ul className="mt-6 space-y-3">
+              <article className="panel group h-full overflow-hidden rounded-3xl p-7 transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-green-accent/40 hover:shadow-lift sm:p-9">
+
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <span className="eyebrow">{svc.tag}</span>
+                    <h3 className="mt-3 font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-tight">
+                      {svc.title}
+                    </h3>
+                  </div>
+                  <span
+                    aria-hidden
+                    className="shrink-0 font-display text-5xl font-extrabold leading-none text-brass/15 transition-colors duration-500 group-hover:text-brass/30"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <p className="mt-5 leading-relaxed text-muted">{svc.summary}</p>
+
+                <div
+                  className="my-7 h-px w-full bg-[var(--hairline)]"
+                  aria-hidden
+                />
+
+                <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                   {svc.items.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-[var(--text)]"
+                      className="flex items-start gap-2.5 text-sm leading-snug text-[var(--text)]"
                     >
-                      <span className="mt-1 select-none text-green-accent">
-                        ✦
-                      </span>
-                      <span className="leading-snug">{item}</span>
+                      <span
+                        aria-hidden
+                        className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-green-accent"
+                      />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-              </PinCard>
+              </article>
             </Reveal>
           ))}
         </div>

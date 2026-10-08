@@ -6,7 +6,6 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const R = (p) => resolve(root, p);
 
-// 1) recolor M mark -> flat brand emerald (visible on both themes) for navbar
 async function greenMark() {
   const { data, info } = await sharp(R("public/logo-mark.png"))
     .ensureAlpha()
@@ -28,7 +27,6 @@ async function greenMark() {
   console.log("wrote logo-m-green.png");
 }
 
-// 2) clean transparent monochrome wordmark logos (card surface comes from component)
 const clients = [
   { file: "decathlon", name: "DECATHLON", color: "#0082C3" },
   { file: "ficci-flo", name: "FICCI FLO", color: "#C8102E" },

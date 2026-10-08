@@ -25,8 +25,6 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-// Resolve the live host so the OG image URL is always reachable:
-// explicit env -> Vercel prod domain -> Vercel deploy URL -> canonical fallback.
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -82,17 +80,19 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: [SITE.ogImage],
   },
-  // Favicon / app icons are provided by the app/ file convention
-  // (app/icon.png, app/apple-icon.png, app/favicon.ico) — auto-linked by Next.
+
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0F0D",
+
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F4F1EA" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A1210" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
 
-/** Organization + WebSite structured data for search engines. */
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -108,7 +108,7 @@ const jsonLd = {
       description: SITE.description,
       logo: `${SITE.canonical}${SITE.icon}`,
       parentOrganization: { "@type": "Organization", name: "Infinity Ventures" },
-      foundingDate: "2023",
+      foundingDate: String(SITE.foundedYear),
       areaServed: "IN",
       address: {
         "@type": "PostalAddress",
@@ -127,7 +127,7 @@ const jsonLd = {
       name: SITE.name,
       description: SITE.description,
       publisher: { "@id": `${SITE.canonical}/#organization` },
-      inLanguage: "en",
+      inLanguage: "en-IN",
     },
   ],
 };
@@ -139,12 +139,12 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       suppressHydrationWarning
       className={`${syne.variable} ${dmSans.variable} ${spaceGrotesk.variable}`}
     >
       <head>
-        {/* Structured data for search engines. */}
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -3,12 +3,13 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Services from "@/components/Services";
+import Process from "@/components/Process";
 import Gallery from "@/components/Gallery";
 import Clients from "@/components/Clients";
-import Team from "@/components/Team";
 import Mission from "@/components/Mission";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import StickyCTA from "@/components/StickyCTA";
 
 export default function Home() {
   return (
@@ -19,13 +20,14 @@ export default function Home() {
         <Hero />
         <About />
         <Services />
+        <Process />
         <Gallery />
         <Clients />
-        <Team />
         <Mission />
         <Contact />
       </main>
       <Footer />
+      <StickyCTA />
     </>
   );
 }

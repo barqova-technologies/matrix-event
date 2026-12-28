@@ -178,21 +178,9 @@ export default async function EventPage({
                       This night has passed
                     </p>
                   ) : (
-                    <>
-                      <ClaimPassDialog event={event} />
-                      <Button asChild variant="brandOutline" size="pill-lg">
-                        <a
-                          href={event.ticketsHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Buy a ticket
-                        </a>
-                      </Button>
-                      <span className="text-sm text-muted-foreground">
-                        Code holders redeem here · everyone else books on Grabto
-                      </span>
-                    </>
+                    // One way in. The dialog takes the code, and anyone
+                    // without one gets the Grabto link under the field.
+                    <ClaimPassDialog event={event} />
                   )}
                 </div>
               </Reveal>

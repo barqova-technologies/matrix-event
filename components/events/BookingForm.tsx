@@ -8,7 +8,6 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   applyPromo,
@@ -162,6 +161,25 @@ export default function BookingForm({
           {errors.promoCode && (
             <p className="mt-2 text-sm text-destructive">{errors.promoCode}</p>
           )}
+
+          {/* The way out for anyone who arrived without a code. Drops away
+              once one is applied, since there's nothing left to buy. */}
+          {!unlocked && (
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              <span className="font-medium text-[var(--text)]">
+                No promo code?
+              </span>{" "}
+              <a
+                href={event.ticketsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline font-medium text-green-accent"
+              >
+                Buy from here
+              </a>
+              .
+            </p>
+          )}
         </div>
 
         <div
@@ -293,20 +311,6 @@ export default function BookingForm({
           </form>
         </div>
 
-        <Separator className="mt-7" />
-        <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-          <span className="font-medium text-[var(--text)]">No code?</span> Grab
-          a ticket instead &mdash;{" "}
-          <a
-            href={event.ticketsHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-underline font-medium text-green-accent"
-          >
-            book on Grabto
-          </a>
-          .
-        </p>
       </Shell>
 
       {state.status === "success" && (

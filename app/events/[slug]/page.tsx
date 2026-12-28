@@ -198,10 +198,11 @@ export default async function EventPage({
 
               <Reveal delay={0.05}>
                 <h3 className="mt-14 font-display text-xl font-extrabold tracking-tight">
-                  Choose your seating
+                  The two seatings
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Your promo code decides which of these you enter on.
+                  You don&rsquo;t pick one here &mdash; the code you were given
+                  decides which seating it admits you to.
                 </p>
                 <div className="mt-6 grid gap-5 sm:grid-cols-2">
                   {event.tiers.map((tier) => (

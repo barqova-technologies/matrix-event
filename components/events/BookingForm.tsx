@@ -108,7 +108,7 @@ export default function BookingForm({ event }: { event: MatrixEvent }) {
                     checkPromo();
                   }
                 }}
-                placeholder="ISHQJALSA100"
+                placeholder="Enter your code"
                 autoComplete="off"
                 autoCapitalize="characters"
                 spellCheck={false}

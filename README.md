@@ -76,10 +76,9 @@ booking form. No database write is needed to publish an event.
 Entry is complimentary and gated by promo code — the code is both the access
 key and the lead-capture mechanism. A code decides two things:
 
-| Code | Tier | Max passes per booking |
-| --- | --- | --- |
-| `ISHQJALSA50` / `100` / `200` / `ISHQJALSA` | Jalsa | 5 / 10 / 20 / 50 |
-| `ISHQBAITHAK50` / `100` / `200` / `500` | Baithak | 5 / 10 / 20 / 50 |
+Each code maps to one tier and a maximum number of passes per booking. The
+live codes are defined in `PROMO_CODES` in `lib/events.ts` and are deliberately
+not reproduced here.
 
 Codes are reusable by any number of people. Baithak is capped at 500 seats in
 total (`TIERS.baithak.capacity`); Jalsa is uncapped. Capacity is enforced inside

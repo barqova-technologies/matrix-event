@@ -174,7 +174,7 @@ export async function createBooking(input: BookingInput): Promise<CreateBookingR
         errors: {
           quantity:
             left && left > 0
-              ? `Only ${left} ${TIERS[tier].name} ${left === 1 ? "seat is" : "seats are"} left.`
+              ? `Not enough ${TIERS[tier].name} seats left for that many passes. Try fewer.`
               : `${TIERS[tier].name} is fully booked.`,
         },
       };

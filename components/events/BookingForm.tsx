@@ -200,12 +200,6 @@ export default function BookingForm({ event }: { event: MatrixEvent }) {
                   </Button>
                 </div>
 
-                {unlocked && promo.seatsLeft !== null && (
-                  <span className="text-sm text-muted-foreground">
-                    {promo.seatsLeft} {promo.tierName}{" "}
-                    {promo.seatsLeft === 1 ? "seat" : "seats"} left
-                  </span>
-                )}
               </div>
               {errors.quantity && (
                 <p className="mt-2 text-sm text-destructive">{errors.quantity}</p>

@@ -41,7 +41,7 @@ export const TIERS: Record<TierId, Tier> = {
     perks: [
       "Reserved seating near the stage",
       "Priority entry lane",
-      "Limited to 500 seats",
+      "Limited seating",
     ],
     capacity: 500,
   },

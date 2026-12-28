@@ -322,14 +322,14 @@ function TierCard({
         ))}
       </ul>
 
-      <Separator className="mt-5" />
-      <p className="mt-4 font-label text-xs tracking-wider text-muted-foreground uppercase">
-        {soldOut
-          ? "Fully booked"
-          : seatsLeft !== null
-            ? `${seatsLeft} of ${tier.capacity} seats left`
-            : "Open seating · no cap"}
-      </p>
+      {soldOut && (
+        <>
+          <Separator className="mt-5" />
+          <p className="mt-4 font-label text-xs tracking-wider text-destructive uppercase">
+            Fully booked
+          </p>
+        </>
+      )}
     </Card>
   );
 }

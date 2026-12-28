@@ -26,6 +26,32 @@ const DISPLAY = "'Syne','Trebuchet MS',Helvetica,Arial,sans-serif";
 const SANS = "'DM Sans',Helvetica,Arial,sans-serif";
 const MONO = "'Space Grotesk','Courier New',Courier,monospace";
 
+// Width of the card on a desktop client. Phones fall back to the viewport.
+const CARD_WIDTH = 560;
+
+// Keeps tables from picking up Outlook's extra spacing.
+const TABLE_RESET =
+  "border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;";
+
+// The @import has to stay first in the block or clients drop it. Everything
+// under it only fires on phones: the layout itself is fluid, these pull the
+// padding and the display type back to something readable at 320-400px.
+const STYLE = `
+@import url('${FONTS}');
+@media only screen and (max-width:600px) {
+  .gutter { padding-left:8px !important; padding-right:8px !important; }
+  .pad-24 { padding-left:16px !important; padding-right:16px !important; }
+  .pad-20 { padding-left:12px !important; padding-right:12px !important; }
+  .pad-18 { padding-left:14px !important; padding-right:14px !important; }
+  .title { font-size:26px !important; line-height:30px !important; }
+  .subtitle { font-size:14px !important; line-height:20px !important; }
+  .qr { width:150px !important; height:150px !important; }
+  .code { font-size:18px !important; letter-spacing:2px !important; }
+  .cta-wrap { width:100% !important; }
+  .cta { display:block !important; padding-top:14px !important; padding-bottom:14px !important; }
+}
+`;
+
 function esc(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -68,48 +94,52 @@ export function renderTicketEmail({
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
+<meta name="format-detection" content="telephone=no">
 <title>${esc(subject)}</title>
-<style>@import url('${FONTS}');</style>
+<style>${STYLE}</style>
 </head>
-<body style="margin:0;padding:0;background-color:${INK};">
+<body style="margin:0;padding:0;width:100%;background-color:${INK};-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${esc(preheader)}</div>
 
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${INK};">
-<tr><td align="center" style="padding:18px 12px 26px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="${TABLE_RESET}width:100%;background-color:${INK};">
+<tr><td align="center" class="gutter" style="padding:18px 12px 26px 12px;">
 
-  <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:560px;max-width:100%;background-color:${CARD};border:1px solid ${LINE};border-radius:16px;overflow:hidden;">
+  <!--[if mso]>
+  <table role="presentation" width="${CARD_WIDTH}" cellpadding="0" cellspacing="0" border="0"><tr><td>
+  <![endif]-->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="${TABLE_RESET}width:100%;max-width:${CARD_WIDTH}px;background-color:${CARD};border:1px solid ${LINE};border-radius:16px;overflow:hidden;">
 
     <tr>
-      <td align="center" style="padding:14px 18px;background-color:${CARD_SOFT};border-bottom:1px solid ${LINE};">
+      <td align="center" class="pad-18" style="padding:14px 18px;background-color:${CARD_SOFT};border-bottom:1px solid ${LINE};">
         <div style="font-family:${MONO};font-size:14px;font-weight:bold;letter-spacing:4px;color:${GOLD};">KRYPTONX</div>
       </td>
     </tr>
 
     <tr>
-      <td align="center" style="padding:24px 20px 0 20px;">
-        <div style="font-family:${DISPLAY};font-size:34px;line-height:38px;font-weight:bold;color:${GOLD_SOFT};">${esc(event.title)}</div>
-        <div style="font-family:${SANS};font-size:15px;line-height:22px;color:${GOLD};padding-top:4px;">${esc(event.subtitle)}</div>
+      <td align="center" class="pad-20" style="padding:24px 20px 0 20px;">
+        <div class="title" style="font-family:${DISPLAY};font-size:34px;line-height:38px;font-weight:bold;color:${GOLD_SOFT};">${esc(event.title)}</div>
+        <div class="subtitle" style="font-family:${SANS};font-size:15px;line-height:22px;color:${GOLD};padding-top:4px;">${esc(event.subtitle)}</div>
       </td>
     </tr>
 
     <tr>
-      <td align="center" style="padding:16px 24px 0 24px;font-family:${SANS};">
+      <td align="center" class="pad-24" style="padding:16px 24px 0 24px;font-family:${SANS};">
         <p style="margin:0;font-size:15px;line-height:22px;color:${CREAM};">${esc(firstName)}, you&rsquo;re on the list.</p>
         <p style="margin:6px 0 0 0;font-size:13px;line-height:20px;color:${MUTED};">Flash this at the gate. One scan, whole group.</p>
       </td>
     </tr>
 
     <tr>
-      <td style="padding:16px 20px 0 20px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FFFFFF;border-radius:12px;">
+      <td class="pad-20" style="padding:16px 20px 0 20px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="${TABLE_RESET}width:100%;background-color:#FFFFFF;border-radius:12px;">
           <tr>
             <td align="center" style="padding:18px 16px 6px 16px;">
-              <img src="${qr}" width="180" height="180" alt="Entry QR code for ticket ${esc(booking.code)}" style="display:block;width:180px;height:180px;border:0;">
+              <img src="${qr}" width="180" height="180" alt="Entry QR code for ticket ${esc(booking.code)}" class="qr" style="display:block;width:180px;max-width:100%;height:auto;border:0;-ms-interpolation-mode:bicubic;">
             </td>
           </tr>
           <tr>
             <td align="center" style="padding:0 16px 14px 16px;">
-              <div style="font-family:${MONO};font-size:22px;letter-spacing:3px;font-weight:bold;color:${INK};">${esc(booking.code)}</div>
+              <div class="code" style="font-family:${MONO};font-size:22px;letter-spacing:3px;font-weight:bold;color:${INK};">${esc(booking.code)}</div>
               <div style="font-family:${SANS};font-size:11px;color:#7A6A60;padding-top:6px;">${esc(tier.name)} &middot; ${esc(passes)}</div>
             </td>
           </tr>
@@ -118,8 +148,8 @@ export function renderTicketEmail({
     </tr>
 
     <tr>
-      <td style="padding:18px 24px 0 24px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <td class="pad-24" style="padding:18px 24px 0 24px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="${TABLE_RESET}width:100%;">
           ${detailRow("Date", date)}
           ${detailRow("Time", `${time} (${event.doorsNote})`)}
           ${detailRow("Venue", `${event.venue}, ${event.city}`)}
@@ -128,11 +158,11 @@ export function renderTicketEmail({
     </tr>
 
     <tr>
-      <td align="center" style="padding:4px 24px 0 24px;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+      <td align="center" class="pad-24" style="padding:4px 24px 0 24px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="cta-wrap" style="${TABLE_RESET}">
           <tr>
             <td align="center" bgcolor="${GOLD}" style="border-radius:999px;">
-              <a href="${url}" style="display:inline-block;padding:12px 28px;font-family:${MONO};font-size:12px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase;color:${INK};text-decoration:none;border-radius:999px;">Open your ticket</a>
+              <a href="${url}" class="cta" style="display:inline-block;padding:12px 28px;font-family:${MONO};font-size:12px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase;color:${INK};text-decoration:none;border-radius:999px;">Open your ticket</a>
             </td>
           </tr>
         </table>
@@ -140,13 +170,13 @@ export function renderTicketEmail({
     </tr>
 
     <tr>
-      <td style="padding:18px 24px 0 24px;font-family:${SANS};font-size:13px;line-height:20px;color:${MUTED};">
+      <td class="pad-24" style="padding:18px 24px 0 24px;font-family:${SANS};font-size:13px;line-height:20px;color:${MUTED};">
         Doors ${esc(formatEventTime(event.startsAt))}, gates shut 9:00 PM &mdash; the courtyard fills fast. Non-transferable, and leave the pro cameras at home.
       </td>
     </tr>
 
     <tr>
-      <td align="center" style="padding:20px 24px 20px 24px;">
+      <td align="center" class="pad-24" style="padding:20px 24px 20px 24px;">
         <div style="font-family:${SANS};font-size:11px;line-height:18px;color:${MUTED};">
           ${esc(SITE.name)} &middot;
           <a href="${SITE.phoneHref}" style="color:${GOLD};text-decoration:none;">${esc(SITE.phone)}</a>
@@ -154,6 +184,9 @@ export function renderTicketEmail({
       </td>
     </tr>
   </table>
+  <!--[if mso]>
+  </td></tr></table>
+  <![endif]-->
 
 </td></tr>
 </table>

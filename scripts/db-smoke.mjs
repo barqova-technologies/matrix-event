@@ -46,7 +46,7 @@ function check(name, ok, detail = "") {
     console.log(`  ok    ${name}`);
   } else {
     failed += 1;
-    console.error(`  FAIL  ${name}${detail ? ` — ${detail}` : ""}`);
+    console.error(`  FAIL  ${name}${detail ? `: ${detail}` : ""}`);
   }
 }
 

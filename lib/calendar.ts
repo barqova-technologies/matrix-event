@@ -15,7 +15,7 @@ export function googleCalendarUrl(event: MatrixEvent, ticketCode?: string): stri
 
   const params = new URLSearchParams({
     action: "TEMPLATE",
-    text: `${event.title} — ${event.subtitle}`,
+    text: `${event.title}: ${event.subtitle}`,
     dates: `${toCalendarStamp(event.startsAt)}/${toCalendarStamp(event.endsAt)}`,
     details,
     location: event.venueAddress,

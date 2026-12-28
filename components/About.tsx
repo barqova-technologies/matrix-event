@@ -32,14 +32,14 @@ export default function About() {
                 management and marketing company established in{" "}
                 {SITE.foundedYear}. A unit of Infinity Ventures, we specialise
                 in creative, well-executed events and impactful brand
-                experiences — from corporate expos to large-scale festivals.
+                experiences, from corporate expos to large-scale festivals.
               </p>
             </Reveal>
             <Reveal delay={0.15}>
               <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
                 The company is young; the people running it are not. Our
                 founding team brought eight years of combined experience to
-                day one — which is why the first hundred events were delivered
+                day one, which is why the first hundred events were delivered
                 without a learning curve.
               </p>
             </Reveal>

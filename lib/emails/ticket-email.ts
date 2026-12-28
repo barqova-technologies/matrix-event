@@ -85,7 +85,7 @@ export function renderTicketEmail({
   const date = formatEventDate(event.startsAt);
   const time = `${formatEventTime(event.startsAt)} - ${formatEventTime(event.endsAt)}`;
 
-  const subject = `You're in — ${event.title} (${booking.code})`;
+  const subject = `You're in: ${event.title} (${booking.code})`;
   const preheader = `${tier.name} · ${passes} · ${date} · ${event.venue}, ${event.city}`;
 
   const html = `<!doctype html>
@@ -171,7 +171,7 @@ export function renderTicketEmail({
 
     <tr>
       <td class="pad-24" style="padding:18px 24px 0 24px;font-family:${SANS};font-size:13px;line-height:20px;color:${MUTED};">
-        Doors ${esc(formatEventTime(event.startsAt))}, gates shut 9:00 PM &mdash; the courtyard fills fast. Non-transferable, and leave the pro cameras at home.
+        Doors ${esc(formatEventTime(event.startsAt))}, gates shut 9:00 PM. The courtyard fills fast. Non-transferable, and leave the pro cameras at home.
       </td>
     </tr>
 

@@ -63,7 +63,7 @@ export default async function TicketPage({
               Your pass
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Show this QR at the gate. Screenshot it — the venue has patchy signal.
+              Show this QR at the gate. Screenshot it: the venue has patchy signal.
             </p>
           </div>
 

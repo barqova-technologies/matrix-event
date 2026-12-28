@@ -207,7 +207,7 @@ export default async function EventPage({
                   The three seatings
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  You don&rsquo;t pick one here &mdash; a promo code comes
+                  You don&rsquo;t pick one here. A promo code comes
                   tagged to its seating, and a bought ticket names it on the
                   stub.
                 </p>
@@ -226,9 +226,9 @@ export default async function EventPage({
                 <Card className="mt-10 gap-0 rounded-2xl p-6">
                   <p className="eyebrow">Good to know</p>
                   <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
-                    <li>Arrive 30 minutes early — the courtyard fills fast.</li>
+                    <li>Arrive 30 minutes early: the courtyard fills fast.</li>
                     <li>Entry closes at 9:00 PM.</li>
-                    <li>Passes are non-transferable &mdash; one name, one entry.</li>
+                    <li>Passes are non-transferable: one name, one entry.</li>
                     <li>
                       Outside food, beverages, and professional cameras are not
                       permitted.
@@ -381,7 +381,7 @@ function EventJsonLd({ event }: { event: MatrixEvent }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "MusicEvent",
-    name: `${event.title} — ${event.subtitle}`,
+    name: `${event.title}: ${event.subtitle}`,
     description: event.tagline,
     startDate: event.startsAt,
     endDate: event.endsAt,

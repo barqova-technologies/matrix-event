@@ -38,7 +38,7 @@ export const TIERS: Record<TierId, Tier> = {
     id: "mehfil",
     name: "Mehfil",
     faceValue: 999,
-    blurb: "The inner circle — cushioned floor seating at the artists' feet.",
+    blurb: "The inner circle: cushioned floor seating at the artists' feet.",
     perks: [
       "Front-row floor seating",
       "Priority entry lane",
@@ -86,10 +86,10 @@ export const EVENTS: MatrixEvent[] = [
     artist: "Mehfil-e-Haseen",
     artistNote: "Live Performance",
     about: [
-      "An evening built the way a mehfil should be — lanterns low, the courtyard full, and a qawwali that keeps climbing long after the sun has gone down.",
+      "An evening built the way a mehfil should be: lanterns low, the courtyard full, and a qawwali that keeps climbing long after the sun has gone down.",
       "Mehfil-e-Haseen take the stage live, carrying the night through Sufi standards, ghazal, and the kind of improvisation that only happens when the room is listening.",
       "Three seatings, one courtyard: Mehfil at the artists' feet, Baithak front-of-house, Jalsa out on the lawn. Mehfil has already gone.",
-      "Holding a promo code? Redeem it here and your pass is on the house. No code, no problem — tickets are on sale separately. Either way, come early: the courtyard fills fast.",
+      "Holding a promo code? Redeem it here and your pass is on the house. No code, no problem: tickets are on sale separately. Either way, come early: the courtyard fills fast.",
     ],
     startsAt: "2027-01-02T16:00:00+05:30",
     endsAt: "2027-01-02T22:30:00+05:30",
@@ -102,7 +102,7 @@ export const EVENTS: MatrixEvent[] = [
     ticketsHref: "https://grabto.in/event/20",
     poster: "/events/shaam-e-ishq.jpg",
     posterAlt:
-      "Shaam-e-Ishq Sufi Night poster — Mehfil-e-Haseen live at UP Darshan Park, Lucknow, 2 January 2027",
+      "Shaam-e-Ishq Sufi Night poster: Mehfil-e-Haseen live at UP Darshan Park, Lucknow, 2 January 2027",
     tiers: [TIERS.mehfil, TIERS.baithak, TIERS.jalsa],
   },
 ];

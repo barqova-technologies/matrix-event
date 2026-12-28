@@ -52,7 +52,7 @@ export default function Clients() {
           index="05"
           label="Our Clients"
           title="Brands That Trust Us"
-          lead="Banks, retail, media and festivals — repeat work from teams who have seen us run a floor."
+          lead="Banks, retail, media and festivals. Repeat work from teams who have seen us run a floor."
         />
       </div>
 

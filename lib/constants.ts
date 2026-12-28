@@ -101,7 +101,7 @@ export const SERVICES = [
     title: "Event Management",
     tag: "01 / Production",
     summary:
-      "End-to-end delivery — from the floor plan and the build to the crew who run the room on the day.",
+      "End-to-end delivery, from the floor plan and the build to the crew who run the room on the day.",
     items: [
       "Event & Expo Management",
       "Wedding Production & Hospitality",
@@ -120,7 +120,7 @@ export const SERVICES = [
     title: "Marketing Services",
     tag: "02 / Growth",
     summary:
-      "The reach around the event — campaigns, activations and the content that keeps the brand visible after teardown.",
+      "The reach around the event: campaigns, activations and the content that keeps the brand visible after teardown.",
     items: [
       "Marketing Campaign Planning & Curation",
       "On Ground Activations (Canopies, Desks)",
@@ -150,7 +150,7 @@ export const PROCESS = [
   {
     step: "03",
     title: "Vendors & Manpower",
-    body: "Crew, hostesses, security, housekeeping and AV — sourced, briefed and rostered against the run sheet.",
+    body: "Crew, hostesses, security, housekeeping and AV, sourced, briefed and rostered against the run sheet.",
   },
   {
     step: "04",
@@ -182,7 +182,7 @@ export const CLIENTS = [
 ];
 
 export const MISSION =
-  "To become a trusted and innovative leader in event management and manpower solutions — delivering exceptional experiences that elevate brands and create lasting impressions.";
+  "To become a trusted and innovative leader in event management and manpower solutions, delivering exceptional experiences that elevate brands and create lasting impressions.";
 
 export const ABOUT_IMAGE =
   "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=80";

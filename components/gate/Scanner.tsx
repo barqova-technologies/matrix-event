@@ -65,8 +65,8 @@ export default function Scanner({
 
   useEffect(() => stopCamera, [stopCamera]);
 
-  // A scan lands the verdict and its action button on screen on its own —
-  // nobody at the gate should have to scroll to mark a guest attended.
+  // A scan lands the verdict and its action button on screen on its own.
+  // Nobody at the gate should have to scroll to mark a guest attended.
   useEffect(() => {
     if (!outcome) return;
     resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });

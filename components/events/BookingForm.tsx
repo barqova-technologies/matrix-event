@@ -305,7 +305,7 @@ export default function BookingForm({
             </Button>
 
             <p className="text-center text-xs leading-relaxed text-muted-foreground">
-              Your ticket lands in your inbox. Nothing to pay &mdash; the code
+              Your ticket lands in your inbox. Nothing to pay: the code
               has that covered.
             </p>
           </form>
@@ -370,7 +370,7 @@ function Field({
       >
         {label}
         {!required && (
-          <span className="tracking-normal normal-case"> — optional</span>
+          <span className="tracking-normal normal-case"> (optional)</span>
         )}
       </Label>
       <Input

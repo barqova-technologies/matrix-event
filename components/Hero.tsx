@@ -99,7 +99,7 @@ export default function Hero() {
             variants={rise}
             className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl"
           >
-            Expos, activations, weddings and launches — planned, staffed and
+            Expos, activations, weddings and launches. Planned, staffed and
             run on the ground by one accountable team.
           </motion.p>
 

@@ -69,7 +69,7 @@ export default function EventsPage() {
                   Nights we are <span className="text-gradient">putting on</span>
                 </>
               }
-              lead="Our own productions — open to the city, booked straight from here."
+              lead="Our own productions, open to the city and booked straight from here."
               align="left"
             />
           </div>

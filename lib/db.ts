@@ -13,7 +13,7 @@ function connect(): NeonQueryFunction<false, false> {
 
   if (!connectionString) {
     throw new Error(
-      "No Postgres connection string. Set DATABASE_URL — the Neon integration on Vercel injects it automatically.",
+      "No Postgres connection string. Set DATABASE_URL. The Neon integration on Vercel injects it automatically.",
     );
   }
 

@@ -82,7 +82,7 @@ function toGateTicket(
 
 export async function lookupTicket(scanned: string): Promise<LookupResult> {
   if (!(await isGateUnlocked())) {
-    return { ok: false, error: "Session expired — unlock the gate again." };
+    return { ok: false, error: "Session expired. Unlock the gate again." };
   }
 
   const booking = await getBookingByCode(extractCode(scanned));
@@ -101,7 +101,7 @@ export async function admitGuests(
   count: number,
 ): Promise<AdmitResult> {
   if (!(await isGateUnlocked())) {
-    return { ok: false, error: "Session expired — unlock the gate again." };
+    return { ok: false, error: "Session expired. Unlock the gate again." };
   }
 
   const code = extractCode(scanned);

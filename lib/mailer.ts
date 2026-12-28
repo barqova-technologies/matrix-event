@@ -18,7 +18,7 @@ export async function sendTicketEmail(
 ): Promise<{ sent: boolean; error?: string }> {
   if (!resend) {
     console.warn(
-      `[mailer] RESEND_API_KEY not set — skipped confirmation for ${booking.code}`,
+      `[mailer] RESEND_API_KEY not set, skipped confirmation for ${booking.code}`,
     );
     return { sent: false, error: "email-not-configured" };
   }

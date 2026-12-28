@@ -156,7 +156,7 @@ export default function Contact() {
             <div className="panel-edge group relative h-full min-h-[440px] rounded-[1.9rem]">
               <div className="relative h-full overflow-hidden rounded-[1.9rem] bg-[var(--bg)]">
                 <iframe
-                  title="Matrix Events location — Vijayant Khand, Gomti Nagar, Lucknow"
+                  title="Matrix Events location: Vijayant Khand, Gomti Nagar, Lucknow"
                   src={MAPS_EMBED}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

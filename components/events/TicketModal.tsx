@@ -46,10 +46,10 @@ export default function TicketModal({
 
           <DialogDescription className="mx-auto max-w-xs text-sm leading-relaxed">
             {alreadyBooked
-              ? "This number already has a pass for this tier — here it is again."
+              ? "This number already has a pass for this tier. Here it is again."
               : emailSent
                 ? `A copy is on its way to ${ticket.email}.`
-                : "Screenshot this ticket — keep it handy for the gate."}
+                : "Screenshot this ticket and keep it handy for the gate."}
           </DialogDescription>
         </DialogHeader>
 

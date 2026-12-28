@@ -104,6 +104,22 @@ export function pastEvents(now: Date = new Date()): MatrixEvent[] {
   );
 }
 
+const GATE_GRACE_MS = 8 * 60 * 60 * 1000;
+
+export function gateEvent(now: Date = new Date()): MatrixEvent | null {
+  const t = now.getTime();
+
+  const live = EVENTS.filter((event) => {
+    const start = new Date(event.startsAt).getTime();
+    const end = new Date(event.endsAt).getTime();
+    return t >= start - GATE_GRACE_MS && t <= end + GATE_GRACE_MS;
+  }).sort((a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime());
+
+  if (live.length > 0) return live[0];
+
+  return upcomingEvents(now)[0] ?? pastEvents(now)[0] ?? null;
+}
+
 export function getEvent(slug: string): MatrixEvent | null {
   return EVENTS.find((e) => e.slug === slug.toLowerCase()) ?? null;
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { gateStats, type GateStats } from "@/lib/booking";
-import { EVENTS, upcomingEvents } from "@/lib/events";
+import { gateEvent } from "@/lib/events";
 import { isGateConfigured, isGateUnlocked } from "@/lib/gate";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -18,7 +18,23 @@ export const metadata: Metadata = {
 };
 
 export default async function GatePage() {
-  const event = upcomingEvents()[0] ?? EVENTS[0];
+  const event = gateEvent();
+  if (!event) {
+    return (
+      <main className="grain relative min-h-screen overflow-hidden px-4 py-10 sm:px-6">
+        <Ambience tone="warm" />
+        <div className="relative z-[2] mx-auto max-w-md">
+          <Card className="gap-0 rounded-2xl p-6 text-sm text-muted-foreground">
+            <p className="font-display text-base font-bold text-[var(--text)]">
+              No event to scan
+            </p>
+            <p className="mt-2">Add an event before opening the gate.</p>
+          </Card>
+        </div>
+      </main>
+    );
+  }
+
   const configured = isGateConfigured();
   const unlocked = configured && (await isGateUnlocked());
 

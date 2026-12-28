@@ -111,6 +111,12 @@ itself is served from `/api/qr/<code>` and encodes that ticket URL.
 
 ### Gate check-in
 
+The gate picks its own event: anything running now, or within 8 hours either
+side of its window, wins — so staff clearing stragglers after the end time keep
+scanning the right night even if a later event is already published. Outside
+that window it falls back to the next upcoming event, then the most recent past
+one. Check-in itself never expires, so a ticket can still be admitted late.
+
 `/gate` is the staff scanner. Set `GATE_PASSCODE` to enable it; volunteers
 unlock once and the session lasts 14 hours. It scans with the rear camera,
 falls back to typing the code, shows who the ticket belongs to, and admits

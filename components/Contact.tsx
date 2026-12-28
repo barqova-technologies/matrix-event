@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { MAPS_EMBED, MAPS_LINK, SITE } from "@/lib/constants";
+import { Button } from "@/components/ui/button";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -97,7 +98,7 @@ export default function Contact() {
               <h3 className="font-display text-2xl font-extrabold">
                 Matrix Events &amp; Marketing
               </h3>
-              <p className="mt-1.5 font-label text-xs uppercase tracking-wide text-muted">
+              <p className="mt-1.5 font-label text-xs uppercase tracking-wide text-muted-foreground">
                 {SITE.parent}
               </p>
 
@@ -109,7 +110,7 @@ export default function Contact() {
                         {d.icon}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block font-label text-[10px] uppercase tracking-eyebrow text-muted">
+                        <span className="block font-label text-[10px] uppercase tracking-eyebrow text-muted-foreground">
                           {d.srLabel}
                         </span>
                         <span className="block text-[15px] leading-snug text-[var(--text)]">
@@ -142,13 +143,12 @@ export default function Contact() {
                 })}
               </ul>
 
-              <a
-                href={SITE.bookingHref}
-                className="btn btn-primary mt-9 w-full"
-              >
-                <span className="sheen" aria-hidden />
-                Book a Meeting
-              </a>
+              <Button asChild variant="brand" size="pill-block" className="mt-9">
+                <a href={SITE.bookingHref}>
+                  <span className="sheen" aria-hidden />
+                  Book a Meeting
+                </a>
+              </Button>
             </div>
           </Reveal>
 

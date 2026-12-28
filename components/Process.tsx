@@ -4,11 +4,14 @@ import { motion } from "framer-motion";
 import { PROCESS } from "@/lib/constants";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
+import { Drift } from "@/components/motion/ScrollMotion";
 
 export default function Process() {
   return (
     <section id="process" className="grain relative py-24 sm:py-32">
-      <div className="pointer-events-none absolute inset-x-0 top-1/3 h-72 bg-brass/[0.04] blur-[120px]" />
+      <Drift speed={0.2} className="pointer-events-none absolute inset-x-0 top-1/3 h-72">
+        <div className="size-full bg-brass/[0.04] blur-[120px]" />
+      </Drift>
 
       <div className="relative mx-auto max-w-container px-4 sm:px-6 lg:px-10">
         <SectionHeading
@@ -50,7 +53,7 @@ export default function Process() {
                     <h3 className="font-display text-lg font-bold leading-snug text-[var(--text)]">
                       {p.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
                       {p.body}
                     </p>
                   </div>

@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { Drift, Parallax } from "@/components/motion/ScrollMotion";
 import { SITE } from "@/lib/constants";
+import { Button } from "@/components/ui/button";
 
 const container = {
   hidden: {},
@@ -42,11 +44,19 @@ export default function Hero() {
       className="grain relative flex min-h-[100svh] flex-col justify-center overflow-hidden pb-24 pt-28 lg:pb-20 lg:pt-16"
     >
 
-      <div className="dot-grid pointer-events-none absolute inset-0" />
+      <Drift speed={0.1} className="pointer-events-none absolute inset-0">
+        <div className="dot-grid size-full" />
+      </Drift>
       <div className="spotlight pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute -right-32 top-0 h-[560px] w-[560px] animate-aurora rounded-full bg-green-accent/[0.10] blur-[150px]" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-[460px] w-[460px] animate-float-slow rounded-full bg-brass/[0.07] blur-[150px]" />
-      <div className="pointer-events-none absolute left-1/3 top-1/2 h-[300px] w-[300px] animate-aurora rounded-full bg-green-primary/[0.06] blur-[130px] [animation-delay:3s]" />
+      <Drift speed={0.3} className="pointer-events-none absolute -right-32 top-0 size-[560px]">
+        <div className="size-full animate-aurora rounded-full bg-green-accent/[0.10] blur-[150px]" />
+      </Drift>
+      <Drift speed={-0.24} className="pointer-events-none absolute -left-40 bottom-0 size-[460px]">
+        <div className="size-full animate-float-slow rounded-full bg-brass/[0.07] blur-[150px]" />
+      </Drift>
+      <Drift speed={0.18} className="pointer-events-none absolute left-1/3 top-1/2 size-[300px]">
+        <div className="size-full animate-aurora rounded-full bg-green-primary/[0.06] blur-[130px] [animation-delay:3s]" />
+      </Drift>
 
       <div className="relative z-[2] mx-auto grid w-full max-w-container items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-10">
 
@@ -87,7 +97,7 @@ export default function Hero() {
 
           <motion.p
             variants={rise}
-            className="mt-8 max-w-lg text-lg leading-relaxed text-muted sm:text-xl"
+            className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl"
           >
             Expos, activations, weddings and launches — planned, staffed and
             run on the ground by one accountable team.
@@ -97,7 +107,8 @@ export default function Hero() {
             variants={rise}
             className="mt-10 flex flex-col gap-3 sm:flex-row"
           >
-            <a href="#work" className="btn btn-primary">
+            <Button asChild variant="brand" size="pill-lg">
+              <a href="#work">
               <span className="sheen" aria-hidden />
               See Our Work
               <svg
@@ -112,10 +123,11 @@ export default function Hero() {
               >
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
-            </a>
-            <a href={SITE.bookingHref} className="btn btn-ghost">
-              Book a Meeting
-            </a>
+              </a>
+            </Button>
+            <Button asChild variant="brandOutline" size="pill-lg">
+              <a href={SITE.bookingHref}>Book a Meeting</a>
+            </Button>
           </motion.div>
 
           <motion.dl
@@ -127,7 +139,7 @@ export default function Hero() {
                 <dt className="font-display text-2xl font-extrabold leading-none text-green-accent sm:text-3xl">
                   {p.value}
                 </dt>
-                <dd className="mt-1.5 font-label text-[10px] uppercase tracking-eyebrow text-muted">
+                <dd className="mt-1.5 font-label text-[10px] uppercase tracking-eyebrow text-muted-foreground">
                   {p.label}
                 </dd>
               </div>
@@ -135,11 +147,12 @@ export default function Hero() {
           </motion.dl>
         </motion.div>
 
+        <Parallax speed={-0.14} className="hidden md:block">
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto hidden aspect-square w-full max-w-[460px] md:block"
+          className="relative mx-auto aspect-square w-full max-w-[460px]"
         >
 
           <div
@@ -187,6 +200,7 @@ export default function Hero() {
             delay="0.6s"
           />
         </motion.div>
+        </Parallax>
       </div>
 
       <div className="marquee-pause absolute inset-x-0 bottom-0 z-[2] overflow-hidden border-y border-[var(--border)] bg-[var(--surface)]/55 py-3 backdrop-blur-md">
@@ -194,7 +208,7 @@ export default function Hero() {
           {[...TICKER, ...TICKER].map((t, i) => (
             <span
               key={i}
-              className="flex items-center font-label text-xs uppercase tracking-[0.22em] text-muted"
+              className="flex items-center font-label text-xs uppercase tracking-[0.22em] text-muted-foreground"
             >
               <span className="px-6">{t}</span>
               <span className="text-brass" aria-hidden>

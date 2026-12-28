@@ -48,6 +48,8 @@ export const NAV_LINKS = [
   { id: "contact", label: "Contact", href: "/#contact" },
 ];
 
+export const EVENTS_LINK = { label: "Events", href: "/events" };
+
 export const ECOSYSTEM_LINK = { label: "Ecosystem", href: "/ecosystem" };
 
 export const ECOSYSTEM = {

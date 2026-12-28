@@ -38,7 +38,7 @@ export default function Services() {
                   </span>
                 </div>
 
-                <p className="mt-5 leading-relaxed text-muted">{svc.summary}</p>
+                <p className="mt-5 leading-relaxed text-muted-foreground">{svc.summary}</p>
 
                 <div
                   className="my-7 h-px w-full bg-[var(--hairline)]"

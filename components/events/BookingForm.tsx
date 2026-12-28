@@ -1,0 +1,342 @@
+"use client";
+
+import { useActionState, useEffect, useId, useState, useTransition } from "react";
+import { Check, Loader2, Minus, Plus } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import {
+  applyPromo,
+  submitBooking,
+  type BookingState,
+  type PromoState,
+} from "@/app/events/[slug]/actions";
+import type { MatrixEvent } from "@/lib/events";
+import { cn } from "@/lib/utils";
+
+const TicketModal = dynamic(() => import("./TicketModal"));
+
+const INITIAL: BookingState = { status: "idle" };
+
+const FIELD = "h-12 rounded-xl px-4 text-base md:text-sm";
+
+export default function BookingForm({ event }: { event: MatrixEvent }) {
+  const uid = useId();
+  const [promo, setPromo] = useState<PromoState>({ status: "idle" });
+  const [promoInput, setPromoInput] = useState("");
+  const [checking, startChecking] = useTransition();
+  const [state, formAction, pending] = useActionState(submitBooking, INITIAL);
+  const [quantity, setQuantity] = useState(1);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const unlocked = promo.status === "valid";
+  const max = unlocked ? promo.maxTickets : 1;
+  const errors = state.status === "error" ? state.errors : {};
+
+  useEffect(() => {
+    if (state.status === "success") setModalOpen(true);
+  }, [state]);
+
+  useEffect(() => {
+    if (quantity > max) setQuantity(max);
+  }, [max, quantity]);
+
+  function checkPromo() {
+    startChecking(async () => {
+      setPromo(await applyPromo(event.slug, promoInput));
+    });
+  }
+
+  return (
+    <>
+      <Card id="book" className="gap-0 rounded-3xl p-6 sm:p-8">
+        <p className="eyebrow">Claim your pass</p>
+        <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight">
+          Entry is free, by promo code
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Enter the code you were given. It decides your seating and how many
+          passes you can claim in one booking.
+        </p>
+
+        <div className="mt-6">
+          <Label
+            htmlFor={`${uid}-promo`}
+            className="font-label text-[0.65rem] tracking-[0.24em] text-muted-foreground uppercase"
+          >
+            Promo code
+          </Label>
+
+          {unlocked ? (
+            <div className="mt-2 flex flex-wrap items-center gap-3 rounded-xl border border-green-accent/35 bg-green-primary/[0.07] px-4 py-3">
+              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-green-accent/15 text-green-accent">
+                <Check className="size-3.5" strokeWidth={2.5} aria-hidden />
+              </span>
+              <Badge variant="outline" className="font-label tracking-wider">
+                {promo.code}
+              </Badge>
+              <span className="text-sm text-muted-foreground">
+                {promo.tierName} · up to {promo.maxTickets}{" "}
+                {promo.maxTickets === 1 ? "pass" : "passes"}
+              </span>
+              <Button
+                type="button"
+                variant="link"
+                size="sm"
+                onClick={() => {
+                  setPromo({ status: "idle" });
+                  setPromoInput("");
+                }}
+                className="ml-auto font-label text-xs tracking-wider uppercase"
+              >
+                Change
+              </Button>
+            </div>
+          ) : (
+            <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+              <Input
+                id={`${uid}-promo`}
+                value={promoInput}
+                onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    checkPromo();
+                  }
+                }}
+                placeholder="ISHQJALSA100"
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                aria-invalid={promo.status === "invalid"}
+                aria-describedby={
+                  promo.status === "invalid" ? `${uid}-promo-err` : undefined
+                }
+                className={cn(
+                  FIELD,
+                  "flex-1 font-label tracking-[0.18em] uppercase placeholder:tracking-normal",
+                )}
+              />
+              <Button
+                type="button"
+                variant="brandOutline"
+                size="pill"
+                onClick={checkPromo}
+                disabled={checking}
+              >
+                {checking && <Loader2 className="animate-spin" aria-hidden />}
+                {checking ? "Checking" : "Apply"}
+              </Button>
+            </div>
+          )}
+
+          {promo.status === "invalid" && (
+            <p id={`${uid}-promo-err`} className="mt-2 text-sm text-destructive">
+              {promo.error}
+            </p>
+          )}
+          {errors.promoCode && (
+            <p className="mt-2 text-sm text-destructive">{errors.promoCode}</p>
+          )}
+        </div>
+
+        <div
+          className={cn(
+            "transition-opacity duration-300",
+            unlocked ? "opacity-100" : "pointer-events-none opacity-40 select-none",
+          )}
+          aria-hidden={!unlocked}
+        >
+          <form action={formAction} className="mt-6 grid gap-5">
+            <input type="hidden" name="eventSlug" value={event.slug} />
+            <input
+              type="hidden"
+              name="promoCode"
+              value={unlocked ? promo.code : ""}
+            />
+            <input type="hidden" name="quantity" value={quantity} />
+            <div aria-hidden className="absolute left-[-9999px] size-0 overflow-hidden">
+              <label htmlFor={`${uid}-website`}>Website</label>
+              <input id={`${uid}-website`} name="website" tabIndex={-1} autoComplete="off" />
+            </div>
+
+            <div>
+              <span className="font-label text-[0.65rem] tracking-[0.24em] text-muted-foreground uppercase">
+                How many passes
+              </span>
+              <div className="mt-2 flex items-center gap-4">
+                <div className="inline-flex items-center rounded-full border border-border bg-[var(--raised)]">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Fewer passes"
+                    disabled={!unlocked || quantity <= 1}
+                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    className="size-11 rounded-full"
+                  >
+                    <Minus aria-hidden />
+                  </Button>
+                  <span
+                    aria-live="polite"
+                    className="min-w-[3ch] text-center font-label text-lg font-semibold tabular-nums"
+                  >
+                    {quantity}
+                  </span>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label="More passes"
+                    disabled={!unlocked || quantity >= max}
+                    onClick={() => setQuantity((q) => Math.min(max, q + 1))}
+                    className="size-11 rounded-full"
+                  >
+                    <Plus aria-hidden />
+                  </Button>
+                </div>
+
+                {unlocked && promo.seatsLeft !== null && (
+                  <span className="text-sm text-muted-foreground">
+                    {promo.seatsLeft} {promo.tierName}{" "}
+                    {promo.seatsLeft === 1 ? "seat" : "seats"} left
+                  </span>
+                )}
+              </div>
+              {errors.quantity && (
+                <p className="mt-2 text-sm text-destructive">{errors.quantity}</p>
+              )}
+            </div>
+
+            <Field
+              id={`${uid}-name`}
+              name="fullName"
+              label="Full name"
+              placeholder="Your name"
+              autoComplete="name"
+              required
+              error={errors.fullName}
+              disabled={!unlocked}
+            />
+            <Field
+              id={`${uid}-mobile`}
+              name="mobile"
+              label="Mobile number"
+              type="tel"
+              inputMode="numeric"
+              placeholder="98765 43210"
+              autoComplete="tel"
+              required
+              error={errors.mobile}
+              disabled={!unlocked}
+            />
+            <Field
+              id={`${uid}-email`}
+              name="email"
+              label="Email"
+              type="email"
+              placeholder="you@example.com"
+              autoComplete="email"
+              required
+              error={errors.email}
+              disabled={!unlocked}
+            />
+            <Field
+              id={`${uid}-org`}
+              name="organisation"
+              label="Company / Institution"
+              placeholder="Optional"
+              autoComplete="organization"
+              error={errors.organisation}
+              disabled={!unlocked}
+            />
+
+            {errors.form && (
+              <Alert variant="destructive" className="rounded-xl">
+                <AlertDescription>{errors.form}</AlertDescription>
+              </Alert>
+            )}
+
+            <Button
+              type="submit"
+              variant="brand"
+              size="pill-block"
+              disabled={!unlocked || pending}
+            >
+              <span className="sheen" aria-hidden />
+              {pending && <Loader2 className="animate-spin" aria-hidden />}
+              {pending ? "Confirming" : "Confirm my pass"}
+            </Button>
+
+            <p className="text-center text-xs leading-relaxed text-muted-foreground">
+              We&rsquo;ll email your ticket and keep you posted about future
+              Matrix nights. No charges, ever, for this event.
+            </p>
+          </form>
+        </div>
+      </Card>
+
+      {state.status === "success" && (
+        <TicketModal
+          open={modalOpen}
+          ticket={state.ticket}
+          event={event}
+          alreadyBooked={state.alreadyBooked}
+          emailSent={state.emailSent}
+          onClose={() => setModalOpen(false)}
+        />
+      )}
+    </>
+  );
+}
+
+function Field({
+  id,
+  name,
+  label,
+  error,
+  disabled,
+  required = false,
+  className,
+  ...rest
+}: {
+  id: string;
+  name: string;
+  label: string;
+  error?: string;
+  disabled: boolean;
+  required?: boolean;
+} & React.ComponentProps<"input">) {
+  return (
+    <div>
+      <Label
+        htmlFor={id}
+        className="font-label text-[0.65rem] tracking-[0.24em] text-muted-foreground uppercase"
+      >
+        {label}
+        {!required && (
+          <span className="tracking-normal normal-case"> — optional</span>
+        )}
+      </Label>
+      <Input
+        id={id}
+        name={name}
+        required={required}
+        disabled={disabled}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${id}-err` : undefined}
+        className={cn(FIELD, "mt-2", className)}
+        {...rest}
+      />
+      {error && (
+        <p id={`${id}-err`} className="mt-2 text-sm text-destructive">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

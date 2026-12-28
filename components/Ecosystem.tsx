@@ -3,6 +3,7 @@
 import { ECOSYSTEM } from "@/lib/constants";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
+import { Drift } from "@/components/motion/ScrollMotion";
 
 function ArrowUpRight({ className = "" }: { className?: string }) {
   return (
@@ -26,7 +27,9 @@ function ArrowUpRight({ className = "" }: { className?: string }) {
 export default function Ecosystem() {
   return (
     <section aria-label="Ecosystem" className="grain relative py-20 sm:py-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-brass/[0.04] blur-[130px]" />
+      <Drift speed={0.24} className="pointer-events-none absolute inset-x-0 top-0 h-80">
+        <div className="size-full bg-brass/[0.04] blur-[130px]" />
+      </Drift>
 
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
         <SectionHeading
@@ -71,10 +74,10 @@ export default function Ecosystem() {
                         You are here
                       </span>
                     ) : (
-                      <ArrowUpRight className="shrink-0 text-muted transition-all duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green-accent" />
+                      <ArrowUpRight className="shrink-0 text-muted-foreground transition-all duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green-accent" />
                     )}
                   </div>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {brand.blurb}
                   </p>
                   <span className="mt-5 font-label text-[13px] text-brass dark:text-brass-soft">
@@ -87,7 +90,7 @@ export default function Ecosystem() {
         </div>
 
         <Reveal delay={0.1}>
-          <p className="panel mt-12 flex items-start gap-3 overflow-hidden rounded-2xl px-5 py-4 text-sm leading-relaxed text-muted">
+          <p className="panel mt-12 flex items-start gap-3 overflow-hidden rounded-2xl px-5 py-4 text-sm leading-relaxed text-muted-foreground">
             <span
               aria-hidden
               className="mt-0.5 font-display text-lg leading-none text-brass"

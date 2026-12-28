@@ -58,7 +58,7 @@ export default function SectionHeading({
       {lead && (
         <Reveal delay={0.1}>
           <p
-            className={`mt-5 text-base leading-relaxed text-muted sm:text-lg ${
+            className={`mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg ${
               centered ? "mx-auto max-w-2xl" : "max-w-xl"
             }`}
           >

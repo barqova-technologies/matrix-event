@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SITE } from "@/lib/constants";
+import { Button } from "@/components/ui/button";
 
 export default function StickyCTA() {
   const [visible, setVisible] = useState(false);
@@ -46,13 +47,12 @@ export default function StickyCTA() {
                 Let&apos;s talk dates.
               </span>
             </p>
-            <a
-              href={SITE.bookingHref}
-              className="btn btn-primary shrink-0 px-5 py-2.5 text-xs"
-            >
-              <span className="sheen" aria-hidden />
-              Book
-            </a>
+            <Button asChild variant="brand" size="pill" className="h-10 shrink-0 px-5">
+              <a href={SITE.bookingHref}>
+                <span className="sheen" aria-hidden />
+                Book
+              </a>
+            </Button>
           </div>
         </motion.div>
       )}

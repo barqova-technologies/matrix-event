@@ -8,6 +8,9 @@ const nextConfig = {
       },
     ],
   },
+  experimental: {
+    optimizePackageImports: ["radix-ui", "lucide-react"],
+  },
 };
 
 export default nextConfig;

@@ -1,0 +1,32 @@
+create table if not exists bookings (
+  id            bigserial primary key,
+  code          text        not null unique,
+  event_slug    text        not null,
+  tier          text        not null check (tier in ('baithak', 'jalsa')),
+  quantity      integer     not null check (quantity between 1 and 50),
+  promo_code    text        not null,
+  full_name     text        not null,
+  mobile        text        not null,
+  email         text        not null,
+  organisation  text,
+  status        text        not null default 'confirmed'
+                            check (status in ('confirmed', 'cancelled')),
+  checked_in_count integer  not null default 0 check (checked_in_count >= 0),
+  checked_in_at timestamptz,
+  last_checked_in_at timestamptz,
+  created_at    timestamptz not null default now()
+);
+
+create unique index if not exists bookings_one_per_mobile_idx
+  on bookings (event_slug, tier, mobile)
+  where status = 'confirmed';
+
+create index if not exists bookings_capacity_idx
+  on bookings (event_slug, tier)
+  where status = 'confirmed';
+
+create index if not exists bookings_created_at_idx
+  on bookings (created_at desc);
+
+create index if not exists bookings_checkin_idx
+  on bookings (event_slug, checked_in_at);

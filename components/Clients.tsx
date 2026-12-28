@@ -65,7 +65,7 @@ export default function Clients() {
         </div>
       </div>
 
-      <p className="rule mx-auto mt-14 max-w-container px-4 text-sm italic text-muted sm:px-6">
+      <p className="rule mx-auto mt-14 max-w-container px-4 text-sm italic text-muted-foreground sm:px-6">
         <span className="px-2">
           …among many other prestigious clients and events
         </span>

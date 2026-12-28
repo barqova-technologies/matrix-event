@@ -26,7 +26,7 @@ export default function EcosystemPage() {
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
           <Link
             href="/"
-            className="link-underline inline-flex items-center gap-2 font-label text-sm uppercase tracking-wide text-muted transition-colors hover:text-green-accent"
+            className="link-underline inline-flex items-center gap-2 font-label text-sm uppercase tracking-wide text-muted-foreground transition-colors hover:text-green-accent"
           >
             <svg
               width="16"

@@ -1,13 +1,18 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ECOSYSTEM_LINK, NAV_LINKS, SITE } from "@/lib/constants";
+import { Drift } from "@/components/motion/ScrollMotion";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="grain relative overflow-hidden border-t border-[var(--dark-border)] bg-dark-bg text-white">
-      <div className="pointer-events-none absolute -left-24 top-0 h-[320px] w-[320px] rounded-full bg-green-accent/[0.07] blur-[130px]" />
+      <Drift speed={-0.2} className="pointer-events-none absolute -left-24 top-0 size-[320px]">
+        <div className="size-full rounded-full bg-green-accent/[0.07] blur-[130px]" />
+      </Drift>
 
       <div className="relative mx-auto max-w-container px-4 py-16 sm:px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr_1fr]">

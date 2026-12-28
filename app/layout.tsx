@@ -3,6 +3,7 @@ import { Syne, DM_Sans, Space_Grotesk } from "next/font/google";
 import ThemeProvider from "@/components/ThemeProvider";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -141,7 +142,7 @@ export default function RootLayout({
     <html
       lang="en-IN"
       suppressHydrationWarning
-      className={`${syne.variable} ${dmSans.variable} ${spaceGrotesk.variable}`}
+      className={cn(syne.variable, dmSans.variable, spaceGrotesk.variable)}
     >
       <head>
 

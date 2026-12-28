@@ -27,7 +27,7 @@ export default function About() {
               }
             />
             <Reveal delay={0.1}>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
                 Matrix Events &amp; Marketing is a Lucknow-based event
                 management and marketing company established in{" "}
                 {SITE.foundedYear}. A unit of Infinity Ventures, we specialise
@@ -36,7 +36,7 @@ export default function About() {
               </p>
             </Reveal>
             <Reveal delay={0.15}>
-              <p className="mt-5 max-w-xl leading-relaxed text-muted">
+              <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
                 The company is young; the people running it are not. Our
                 founding team brought eight years of combined experience to
                 day one — which is why the first hundred events were delivered
@@ -75,7 +75,7 @@ export default function About() {
                     <CountUp value={s.value} suffix={s.suffix} />
                   </span>
                 </dt>
-                <dd className="mx-auto mt-3 max-w-[12ch] font-label text-[11px] uppercase leading-tight tracking-eyebrow text-muted">
+                <dd className="mx-auto mt-3 max-w-[12ch] font-label text-[11px] uppercase leading-tight tracking-eyebrow text-muted-foreground">
                   {s.label}
                 </dd>
               </div>

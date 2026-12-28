@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { ScrollScale } from "@/components/motion/ScrollMotion";
 import { GALLERY } from "@/lib/constants";
 import SectionHeading from "./SectionHeading";
 
@@ -20,8 +21,13 @@ export default function Gallery() {
 
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {GALLERY.map((g, i) => (
-            <motion.figure
+            <ScrollScale
               key={g.caption}
+              from={0.9}
+              to={1}
+              className={i % 2 === 0 ? "lg:col-span-2" : ""}
+            >
+            <motion.figure
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
@@ -30,9 +36,7 @@ export default function Gallery() {
                 delay: (i % 3) * 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg)] shadow-panel transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-green-accent/40 hover:shadow-lift ${
-                i % 2 === 0 ? "lg:col-span-2" : ""
-              }`}
+              className={`group h-full relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg)] shadow-panel transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-green-accent/40 hover:shadow-lift`}
             >
               <div className="relative aspect-[16/11] overflow-hidden">
                 <Image
@@ -73,10 +77,11 @@ export default function Gallery() {
                 </span>
               </figcaption>
             </motion.figure>
+            </ScrollScale>
           ))}
         </div>
 
-        <p className="rule mt-14 text-sm italic text-muted">
+        <p className="rule mt-14 text-sm italic text-muted-foreground">
           <span className="whitespace-nowrap px-2">
             A glimpse of 100+ events delivered across India
           </span>

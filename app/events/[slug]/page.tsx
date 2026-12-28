@@ -5,26 +5,29 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import AmbienceScroll from "@/components/AmbienceScroll";
 import { Button } from "@/components/ui/button";
-import { Lock } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { Parallax } from "@/components/motion/ScrollMotion";
 import BookingForm from "@/components/events/BookingForm";
+import ClaimPassDialog from "@/components/events/ClaimPassDialog";
 import { SITE } from "@/lib/constants";
 import { seatsLeft } from "@/lib/booking";
 import {
   EVENTS,
-  TIERS,
   formatEventDate,
   formatEventTime,
+  formatPrice,
   getEvent,
   hasEnded,
+  priceRange,
   type MatrixEvent,
+  type Tier,
   type TierId,
 } from "@/lib/events";
 import { absoluteUrl } from "@/lib/site-url";
+import { cn } from "@/lib/utils";
 
 export const revalidate = 30;
 
@@ -42,7 +45,8 @@ export async function generateMetadata({
   if (!event) return { title: "Event not found" };
 
   const title = `${event.title} · ${event.subtitle}`;
-  const description = `${event.tagline}. ${formatEventDate(event.startsAt)}, ${event.doorsNote}, at ${event.venue}, ${event.city}. Free entry by promo code.`;
+  const { low } = priceRange(event);
+  const description = `${event.tagline}. ${formatEventDate(event.startsAt)}, ${event.doorsNote}, at ${event.venue}, ${event.city}. Passes from ${formatPrice(low)}, or redeem a promo code.`;
 
   return {
     title,
@@ -175,14 +179,18 @@ export default async function EventPage({
                     </p>
                   ) : (
                     <>
-                      <Button asChild variant="brand" size="pill-lg">
-                        <a href="#book">
-                          <span className="sheen" aria-hidden />
-                          Claim your free pass
+                      <ClaimPassDialog event={event} />
+                      <Button asChild variant="brandOutline" size="pill-lg">
+                        <a
+                          href={event.ticketsHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Buy a ticket
                         </a>
                       </Button>
                       <span className="text-sm text-muted-foreground">
-                        Entry by promo code · no payment
+                        Code holders redeem here · everyone else books on Grabto
                       </span>
                     </>
                   )}
@@ -208,15 +216,16 @@ export default async function EventPage({
 
               <Reveal delay={0.05}>
                 <h3 className="mt-14 font-display text-xl font-extrabold tracking-tight">
-                  The two seatings
+                  The three seatings
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  You don&rsquo;t pick one here &mdash; the code you were given
-                  decides which seating it admits you to.
+                  You don&rsquo;t pick one here &mdash; a promo code comes
+                  tagged to its seating, and a bought ticket names it on the
+                  stub.
                 </p>
-                <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                <div className="mt-6 grid gap-4">
                   {event.tiers.map((tier) => (
-                    <TierCard
+                    <TierRow
                       key={tier.id}
                       tier={tier}
                       seatsLeft={tier.id === "baithak" ? baithakLeft : null}
@@ -231,7 +240,7 @@ export default async function EventPage({
                   <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
                     <li>Arrive 30 minutes early — the courtyard fills fast.</li>
                     <li>Entry closes at 9:00 PM.</li>
-                    <li>Passes are complimentary and non-transferable.</li>
+                    <li>Passes are non-transferable &mdash; one name, one entry.</li>
                     <li>
                       Outside food, beverages, and professional cameras are not
                       permitted.
@@ -325,36 +334,46 @@ function Meta({
   );
 }
 
-function TierCard({
+function TierRow({
   tier,
   seatsLeft,
 }: {
-  tier: (typeof TIERS)[TierId];
+  tier: Tier;
   seatsLeft: number | null;
 }) {
-  const soldOut = seatsLeft !== null && seatsLeft <= 0;
+  const soldOut = tier.soldOut || (seatsLeft !== null && seatsLeft <= 0);
 
   return (
-    <div className="flex h-full cursor-default flex-col rounded-xl border border-border/60 border-l-[3px] border-l-brass/50 bg-[var(--surface)]/40 p-6 select-none">
-      <div className="flex items-baseline justify-between gap-3">
+    <div
+      className={cn(
+        "rounded-xl border border-border/60 border-l-[3px] border-l-brass/50 bg-[var(--surface)]/40 p-5 sm:p-6",
+        soldOut && "border-l-muted-foreground/40 opacity-70",
+      )}
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <h4 className="font-display text-xl font-extrabold tracking-tight">
           {tier.name}
         </h4>
-        <span className="font-label text-xs tracking-wider text-muted-foreground uppercase line-through">
-          ₹{tier.faceValue}
-        </span>
+        <div className="flex items-baseline gap-3">
+          <span className="font-display text-lg font-bold tabular-nums">
+            {formatPrice(tier.faceValue)}
+          </span>
+          {soldOut && (
+            <Badge
+              variant="outline"
+              className="border-muted-foreground/40 font-label text-[0.6rem] tracking-[0.18em] text-muted-foreground uppercase"
+            >
+              Sold out
+            </Badge>
+          )}
+        </div>
       </div>
 
-      <p className="mt-2 flex items-center gap-1.5 font-label text-[0.6rem] tracking-[0.18em] text-muted-foreground uppercase">
-        <Lock className="size-3 text-brass" aria-hidden />
-        Set by your code
-      </p>
-
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
         {tier.blurb}
       </p>
 
-      <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
         {tier.perks.map((perk) => (
           <li key={perk} className="flex gap-2.5">
             <span
@@ -365,20 +384,12 @@ function TierCard({
           </li>
         ))}
       </ul>
-
-      {soldOut && (
-        <>
-          <Separator className="mt-5" />
-          <p className="mt-4 font-label text-xs tracking-wider text-destructive uppercase">
-            Fully booked
-          </p>
-        </>
-      )}
     </div>
   );
 }
 
 function EventJsonLd({ event }: { event: MatrixEvent }) {
+  const { low, high } = priceRange(event);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "MusicEvent",
@@ -404,11 +415,15 @@ function EventJsonLd({ event }: { event: MatrixEvent }) {
     performer: { "@type": "MusicGroup", name: event.artist },
     organizer: { "@type": "Organization", name: SITE.name, url: SITE.canonical },
     offers: {
-      "@type": "Offer",
-      price: 0,
+      "@type": "AggregateOffer",
+      lowPrice: low,
+      highPrice: high,
       priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-      url: absoluteUrl(`/events/${event.slug}#book`),
+      offerCount: event.tiers.length,
+      availability: event.tiers.every((tier) => tier.soldOut)
+        ? "https://schema.org/SoldOut"
+        : "https://schema.org/InStock",
+      url: event.ticketsHref,
       validFrom: new Date().toISOString(),
     },
   };

@@ -15,7 +15,9 @@ import { SITE } from "@/lib/constants";
 import {
   formatEventDate,
   formatEventTime,
+  formatPrice,
   pastEvents,
+  priceRange,
   upcomingEvents,
   type MatrixEvent,
 } from "@/lib/events";
@@ -143,7 +145,7 @@ function EventCard({ event, past = false }: { event: MatrixEvent; past?: boolean
             variant="outline"
             className="absolute top-4 left-4 border-brass/40 bg-[#20070E]/85 font-label text-[0.6rem] tracking-[0.22em] text-brass-soft uppercase backdrop-blur"
           >
-            {past ? "Ended" : "Free entry"}
+            {past ? "Ended" : `From ${formatPrice(priceRange(event).low)}`}
           </Badge>
         </div>
 
@@ -170,7 +172,7 @@ function EventCard({ event, past = false }: { event: MatrixEvent; past?: boolean
           </div>
 
           <span className="mt-6 inline-flex items-center gap-2 font-label text-xs tracking-[0.18em] text-green-accent uppercase">
-            {past ? "View details" : "Claim a pass"}
+            {past ? "View details" : "Grab a pass"}
             <ArrowRight
               className="size-3.5 transition-transform duration-300 ease-out-expo group-hover:translate-x-1"
               aria-hidden

@@ -2,7 +2,7 @@ create table if not exists bookings (
   id            bigserial primary key,
   code          text        not null unique,
   event_slug    text        not null,
-  tier          text        not null check (tier in ('baithak', 'jalsa')),
+  tier          text        not null check (tier in ('mehfil', 'baithak', 'jalsa')),
   quantity      integer     not null check (quantity between 1 and 50),
   promo_code    text        not null,
   full_name     text        not null,
@@ -34,7 +34,7 @@ create index if not exists bookings_checkin_idx
 create table if not exists promo_codes (
   code        text        primary key,
   event_slug  text        not null,
-  tier        text        not null check (tier in ('baithak', 'jalsa')),
+  tier        text        not null check (tier in ('mehfil', 'baithak', 'jalsa')),
   max_tickets integer     not null check (max_tickets between 1 and 50),
   active      boolean     not null default true,
   note        text,
@@ -44,3 +44,13 @@ create table if not exists promo_codes (
 create index if not exists promo_codes_event_idx
   on promo_codes (event_slug)
   where active;
+
+-- Widen the tier check on databases created before Mehfil existed.
+-- Drop-then-add keeps this re-runnable.
+alter table bookings drop constraint if exists bookings_tier_check;
+alter table bookings add constraint bookings_tier_check
+  check (tier in ('mehfil', 'baithak', 'jalsa'));
+
+alter table promo_codes drop constraint if exists promo_codes_tier_check;
+alter table promo_codes add constraint promo_codes_tier_check
+  check (tier in ('mehfil', 'baithak', 'jalsa'));

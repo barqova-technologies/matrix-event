@@ -59,10 +59,10 @@ export async function applyPromo(
   const tier = TIERS[promo.tier];
   const left = await seatsLeft(event.slug, promo.tier);
 
-  if (left !== null && left <= 0) {
+  if (tier.soldOut || (left !== null && left <= 0)) {
     return {
       status: "invalid",
-      error: `${tier.name} is fully booked. Try a Jalsa code instead.`,
+      error: `${tier.name} is sold out, so this code can't be redeemed. Call us or book another seating.`,
     };
   }
 

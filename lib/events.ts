@@ -1,4 +1,4 @@
-export type TierId = "baithak" | "jalsa";
+export type TierId = "mehfil" | "baithak" | "jalsa";
 
 export type Tier = {
   id: TierId;
@@ -7,6 +7,7 @@ export type Tier = {
   blurb: string;
   perks: string[];
   capacity: number | null;
+  soldOut: boolean;
 };
 
 export type MatrixEvent = {
@@ -26,23 +27,38 @@ export type MatrixEvent = {
   venueAddress: string;
   city: string;
   mapsHref: string;
+  ticketsHref: string;
   poster: string;
   posterAlt: string;
   tiers: Tier[];
 };
 
 export const TIERS: Record<TierId, Tier> = {
+  mehfil: {
+    id: "mehfil",
+    name: "Mehfil",
+    faceValue: 999,
+    blurb: "The inner circle — cushioned floor seating at the artists' feet.",
+    perks: [
+      "Front-row floor seating",
+      "Priority entry lane",
+      "Seats held until 7:00 PM",
+    ],
+    capacity: 0,
+    soldOut: true,
+  },
   baithak: {
     id: "baithak",
     name: "Baithak",
     faceValue: 499,
-    blurb: "Front-of-house seating, closest to the mehfil.",
+    blurb: "Reserved chairs front-of-house, a clean line to the stage.",
     perks: [
       "Reserved seating near the stage",
       "Priority entry lane",
       "Limited seating",
     ],
     capacity: 500,
+    soldOut: false,
   },
   jalsa: {
     id: "jalsa",
@@ -55,6 +71,7 @@ export const TIERS: Record<TierId, Tier> = {
       "Entry through the general lane",
     ],
     capacity: null,
+    soldOut: false,
   },
 };
 
@@ -71,7 +88,8 @@ export const EVENTS: MatrixEvent[] = [
     about: [
       "An evening built the way a mehfil should be — lanterns low, the courtyard full, and a qawwali that keeps climbing long after the sun has gone down.",
       "Mehfil-e-Haseen take the stage live, carrying the night through Sufi standards, ghazal, and the kind of improvisation that only happens when the room is listening.",
-      "Entry is complimentary and by promo code only. Claim your pass below, bring the code at the gate, and come early — the courtyard fills fast.",
+      "Three seatings, one courtyard: Mehfil at the artists' feet, Baithak front-of-house, Jalsa out on the lawn. Mehfil has already gone.",
+      "Holding a promo code? Redeem it here and your pass is on the house. No code, no problem — tickets are on sale separately. Either way, come early: the courtyard fills fast.",
     ],
     startsAt: "2027-01-02T16:00:00+05:30",
     endsAt: "2027-01-02T22:30:00+05:30",
@@ -81,10 +99,11 @@ export const EVENTS: MatrixEvent[] = [
     city: "Lucknow",
     mapsHref:
       "https://www.google.com/maps/search/?api=1&query=UP+Darshan+Park+Lucknow",
+    ticketsHref: "https://grabto.in/event/20",
     poster: "/events/shaam-e-ishq.jpg",
     posterAlt:
       "Shaam-e-Ishq Sufi Night poster — Mehfil-e-Haseen live at UP Darshan Park, Lucknow, 2 January 2027",
-    tiers: [TIERS.baithak, TIERS.jalsa],
+    tiers: [TIERS.mehfil, TIERS.baithak, TIERS.jalsa],
   },
 ];
 
@@ -152,4 +171,13 @@ export function formatEventTime(iso: string): string {
     hour12: true,
     timeZone: IST,
   }).format(new Date(iso));
+}
+
+export function formatPrice(value: number): string {
+  return `₹${value.toLocaleString("en-IN")}`;
+}
+
+export function priceRange(event: MatrixEvent): { low: number; high: number } {
+  const values = event.tiers.map((tier) => tier.faceValue);
+  return { low: Math.min(...values), high: Math.max(...values) };
 }

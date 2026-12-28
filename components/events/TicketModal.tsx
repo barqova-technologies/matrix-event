@@ -79,8 +79,8 @@ export default function TicketModal({
         </div>
 
         <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
-          Entry is complimentary and non-transferable. One scan admits all{" "}
-          {ticket.quantity} {ticket.quantity === 1 ? "guest" : "guests"}.
+          Non-transferable. One scan admits all {ticket.quantity}{" "}
+          {ticket.quantity === 1 ? "guest" : "guests"}.
         </p>
       </DialogContent>
     </Dialog>

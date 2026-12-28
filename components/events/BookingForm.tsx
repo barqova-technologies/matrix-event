@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   applyPromo,
@@ -24,7 +25,18 @@ const INITIAL: BookingState = { status: "idle" };
 
 const FIELD = "h-12 rounded-xl px-4 text-base md:text-sm";
 
-export default function BookingForm({ event }: { event: MatrixEvent }) {
+export default function BookingForm({
+  event,
+  embedded = false,
+  onSuccessChange,
+  onTicketClosed,
+}: {
+  event: MatrixEvent;
+  /** Drop the card chrome when the form is hosted inside a dialog. */
+  embedded?: boolean;
+  onSuccessChange?: (succeeded: boolean) => void;
+  onTicketClosed?: () => void;
+}) {
   const uid = useId();
   const [promo, setPromo] = useState<PromoState>({ status: "idle" });
   const [promoInput, setPromoInput] = useState("");
@@ -42,6 +54,10 @@ export default function BookingForm({ event }: { event: MatrixEvent }) {
   }, [state]);
 
   useEffect(() => {
+    onSuccessChange?.(state.status === "success");
+  }, [state.status, onSuccessChange]);
+
+  useEffect(() => {
     if (quantity > max) setQuantity(max);
   }, [max, quantity]);
 
@@ -53,17 +69,21 @@ export default function BookingForm({ event }: { event: MatrixEvent }) {
 
   return (
     <>
-      <Card id="book" className="gap-0 rounded-3xl p-6 sm:p-8">
-        <p className="eyebrow">Claim your pass</p>
-        <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight">
-          Entry is free, by promo code
-        </h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Enter the code you were given. It decides your seating and how many
-          passes you can claim in one booking.
-        </p>
+      <Shell embedded={embedded}>
+        {!embedded && (
+          <>
+            <p className="eyebrow">Redeem a code</p>
+            <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight">
+              Got a promo code?
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Punch it in and we&rsquo;ll cover your entry. The code picks your
+              seating and how many passes come with it.
+            </p>
+          </>
+        )}
 
-        <div className="mt-6">
+        <div className={embedded ? "" : "mt-6"}>
           <Label
             htmlFor={`${uid}-promo`}
             className="font-label text-[0.65rem] tracking-[0.24em] text-muted-foreground uppercase"
@@ -267,12 +287,27 @@ export default function BookingForm({ event }: { event: MatrixEvent }) {
             </Button>
 
             <p className="text-center text-xs leading-relaxed text-muted-foreground">
-              We&rsquo;ll email your ticket and keep you posted about future
-              Matrix nights. No charges, ever, for this event.
+              Your ticket lands in your inbox. Nothing to pay &mdash; the code
+              has that covered.
             </p>
           </form>
         </div>
-      </Card>
+
+        <Separator className="mt-7" />
+        <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+          <span className="font-medium text-[var(--text)]">No code?</span> Grab
+          a ticket instead &mdash;{" "}
+          <a
+            href={event.ticketsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline font-medium text-green-accent"
+          >
+            book on Grabto
+          </a>
+          .
+        </p>
+      </Shell>
 
       {state.status === "success" && (
         <TicketModal
@@ -281,10 +316,28 @@ export default function BookingForm({ event }: { event: MatrixEvent }) {
           event={event}
           alreadyBooked={state.alreadyBooked}
           emailSent={state.emailSent}
-          onClose={() => setModalOpen(false)}
+          onClose={() => {
+            setModalOpen(false);
+            onTicketClosed?.();
+          }}
         />
       )}
     </>
+  );
+}
+
+function Shell({
+  embedded,
+  children,
+}: {
+  embedded: boolean;
+  children: React.ReactNode;
+}) {
+  if (embedded) return <div>{children}</div>;
+  return (
+    <Card id="book" className="gap-0 rounded-3xl p-6 sm:p-8">
+      {children}
+    </Card>
   );
 }
 

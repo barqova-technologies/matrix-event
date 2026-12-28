@@ -39,7 +39,7 @@ function usage() {
   Promo code management
 
     npm run db:promos -- list [eventSlug]
-    npm run db:promos -- add <CODE> <eventSlug> <baithak|jalsa> <maxTickets> [note]
+    npm run db:promos -- add <CODE> <eventSlug> <mehfil|baithak|jalsa> <maxTickets> [note]
     npm run db:promos -- disable <CODE>
     npm run db:promos -- enable <CODE>
     npm run db:promos -- remove <CODE>
@@ -88,8 +88,8 @@ try {
       usage();
       process.exit(1);
     }
-    if (!["baithak", "jalsa"].includes(tier)) {
-      console.error(`\n  Tier must be baithak or jalsa, got "${tier}".\n`);
+    if (!["mehfil", "baithak", "jalsa"].includes(tier)) {
+      console.error(`\n  Tier must be mehfil, baithak or jalsa, got "${tier}".\n`);
       process.exit(1);
     }
     const maxTickets = Number(max);

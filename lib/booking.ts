@@ -151,6 +151,13 @@ export async function createBooking(input: BookingInput): Promise<CreateBookingR
   const tier = promo.tier;
   const capacity = TIERS[tier].capacity;
 
+  if (TIERS[tier].soldOut) {
+    return {
+      ok: false,
+      errors: { promoCode: `${TIERS[tier].name} is sold out.` },
+    };
+  }
+
   try {
     const rows = (await sql`
       insert into bookings

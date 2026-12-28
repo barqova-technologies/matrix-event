@@ -47,6 +47,7 @@ export default function Scanner({
   const rafRef = useRef<number | null>(null);
   const lastScanRef = useRef(0);
   const busyRef = useRef(false);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const [phase, setPhase] = useState<Phase>("idle");
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -63,6 +64,13 @@ export default function Scanner({
   }, []);
 
   useEffect(() => stopCamera, [stopCamera]);
+
+  // A scan lands the verdict and its action button on screen on its own —
+  // nobody at the gate should have to scroll to mark a guest attended.
+  useEffect(() => {
+    if (!outcome) return;
+    resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [outcome]);
 
   function feedback(good: boolean) {
     navigator.vibrate?.(good ? [40] : [60, 50, 60]);
@@ -214,6 +222,117 @@ export default function Scanner({
         </Card>
       )}
 
+      {outcome && (
+        <div ref={resultRef} className="grid gap-6 scroll-mt-4">
+        {outcome.kind === "error" && (
+          <Alert variant="destructive" className="rounded-2xl p-5">
+            <TriangleAlert aria-hidden />
+            <AlertTitle className="font-display text-lg font-bold">
+              Do not admit
+            </AlertTitle>
+            <AlertDescription className="mt-1 block">
+              {outcome.message}
+              {outcome.ticket && <TicketFacts ticket={outcome.ticket} />}
+              <Button
+                variant="brandOutline"
+                size="pill-block"
+                onClick={reset}
+                className="mt-5"
+              >
+                Scan next
+              </Button>
+            </AlertDescription>
+          </Alert>
+        )}
+
+        {outcome.kind === "admitted" && (
+          <Card className="gap-0 rounded-2xl border-green-accent/45 bg-green-primary/[0.08] p-5">
+            <p className="flex items-center gap-2 font-display text-lg font-bold text-green-accent">
+              <CheckCircle2 className="size-5" aria-hidden />
+              Admitted {outcome.admitted}{" "}
+              {outcome.admitted === 1 ? "guest" : "guests"}
+            </p>
+            <TicketFacts ticket={outcome.ticket} />
+            {outcome.ticket.remaining > 0 && (
+              <p className="mt-3 text-sm text-brass">
+                {outcome.ticket.remaining} still to come on this ticket.
+              </p>
+            )}
+            <Button variant="brand" size="pill-block" onClick={reset} className="mt-5">
+              <span className="sheen" aria-hidden />
+              Scan next
+            </Button>
+          </Card>
+        )}
+
+        {outcome.kind === "found" && (
+          <Card className="gap-0 rounded-2xl p-5">
+            <p className="eyebrow">Valid ticket</p>
+            <TicketFacts ticket={outcome.ticket} />
+
+            {outcome.ticket.remaining === 0 ? (
+              <Alert className="mt-4 rounded-xl border-brass/40 bg-brass/[0.08]">
+                <TriangleAlert aria-hidden />
+                <AlertDescription>
+                  Every pass on this ticket is already admitted.
+                </AlertDescription>
+              </Alert>
+            ) : (
+              <>
+                <Separator className="my-5" />
+                <Label
+                  htmlFor="gate-admit-count"
+                  className="font-label text-[0.62rem] tracking-[0.26em] text-muted-foreground uppercase"
+                >
+                  Admitting now
+                </Label>
+                <div className="mt-2 flex items-center gap-3">
+                  <Input
+                    id="gate-admit-count"
+                    type="number"
+                    min={1}
+                    max={outcome.ticket.remaining}
+                    value={admitCount}
+                    onChange={(e) =>
+                      setAdmitCount(
+                        Math.min(
+                          outcome.ticket.remaining,
+                          Math.max(1, Number(e.target.value) || 1),
+                        ),
+                      )
+                    }
+                    className="h-12 w-20 rounded-xl text-center font-label text-lg tabular-nums"
+                  />
+                  <span className="text-sm text-muted-foreground">
+                    of {outcome.ticket.remaining} remaining
+                  </span>
+                </div>
+              </>
+            )}
+
+            <div className="mt-5 grid gap-2.5">
+              {outcome.ticket.remaining > 0 && (
+                <Button
+                  autoFocus
+                  variant="brand"
+                  size="pill-block"
+                  onClick={() => void confirmAdmit(outcome.ticket)}
+                  disabled={phase === "working"}
+                >
+                  <span className="sheen" aria-hidden />
+                  {phase === "working" && <Loader2 className="animate-spin" aria-hidden />}
+                  {phase === "working" ? "Marking" : "Mark attended"}
+                </Button>
+              )}
+              <Button variant="ghost" size="pill-block" onClick={reset}>
+                Cancel
+              </Button>
+            </div>
+          </Card>
+        )}
+        </div>
+      )}
+
       <Card className="gap-0 overflow-hidden rounded-3xl p-0">
         <div className="relative aspect-square w-full bg-[#06100C]">
           <video
@@ -328,111 +447,6 @@ export default function Scanner({
         </form>
       </Card>
 
-      {outcome && outcome.kind === "error" && (
-        <Alert variant="destructive" className="rounded-2xl p-5">
-          <TriangleAlert aria-hidden />
-          <AlertTitle className="font-display text-lg font-bold">
-            Do not admit
-          </AlertTitle>
-          <AlertDescription className="mt-1 block">
-            {outcome.message}
-            {outcome.ticket && <TicketFacts ticket={outcome.ticket} />}
-            <Button
-              variant="brandOutline"
-              size="pill-block"
-              onClick={reset}
-              className="mt-5"
-            >
-              Scan next
-            </Button>
-          </AlertDescription>
-        </Alert>
-      )}
-
-      {outcome && outcome.kind === "admitted" && (
-        <Card className="gap-0 rounded-2xl border-green-accent/45 bg-green-primary/[0.08] p-5">
-          <p className="flex items-center gap-2 font-display text-lg font-bold text-green-accent">
-            <CheckCircle2 className="size-5" aria-hidden />
-            Admitted {outcome.admitted}{" "}
-            {outcome.admitted === 1 ? "guest" : "guests"}
-          </p>
-          <TicketFacts ticket={outcome.ticket} />
-          {outcome.ticket.remaining > 0 && (
-            <p className="mt-3 text-sm text-brass">
-              {outcome.ticket.remaining} still to come on this ticket.
-            </p>
-          )}
-          <Button variant="brand" size="pill-block" onClick={reset} className="mt-5">
-            <span className="sheen" aria-hidden />
-            Scan next
-          </Button>
-        </Card>
-      )}
-
-      {outcome && outcome.kind === "found" && (
-        <Card className="gap-0 rounded-2xl p-5">
-          <p className="eyebrow">Valid ticket</p>
-          <TicketFacts ticket={outcome.ticket} />
-
-          {outcome.ticket.remaining === 0 ? (
-            <Alert className="mt-4 rounded-xl border-brass/40 bg-brass/[0.08]">
-              <TriangleAlert aria-hidden />
-              <AlertDescription>
-                Every pass on this ticket is already admitted.
-              </AlertDescription>
-            </Alert>
-          ) : (
-            <>
-              <Separator className="my-5" />
-              <Label
-                htmlFor="gate-admit-count"
-                className="font-label text-[0.62rem] tracking-[0.26em] text-muted-foreground uppercase"
-              >
-                Admitting now
-              </Label>
-              <div className="mt-2 flex items-center gap-3">
-                <Input
-                  id="gate-admit-count"
-                  type="number"
-                  min={1}
-                  max={outcome.ticket.remaining}
-                  value={admitCount}
-                  onChange={(e) =>
-                    setAdmitCount(
-                      Math.min(
-                        outcome.ticket.remaining,
-                        Math.max(1, Number(e.target.value) || 1),
-                      ),
-                    )
-                  }
-                  className="h-12 w-20 rounded-xl text-center font-label text-lg tabular-nums"
-                />
-                <span className="text-sm text-muted-foreground">
-                  of {outcome.ticket.remaining} remaining
-                </span>
-              </div>
-            </>
-          )}
-
-          <div className="mt-5 grid gap-2.5">
-            {outcome.ticket.remaining > 0 && (
-              <Button
-                variant="brand"
-                size="pill-block"
-                onClick={() => void confirmAdmit(outcome.ticket)}
-                disabled={phase === "working"}
-              >
-                <span className="sheen" aria-hidden />
-                {phase === "working" && <Loader2 className="animate-spin" aria-hidden />}
-                {phase === "working" ? "Marking" : "Mark attended"}
-              </Button>
-            )}
-            <Button variant="ghost" size="pill-block" onClick={reset}>
-              Cancel
-            </Button>
-          </div>
-        </Card>
-      )}
     </div>
   );
 }

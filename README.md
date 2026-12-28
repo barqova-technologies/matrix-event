@@ -71,14 +71,28 @@ Event content lives in `lib/events.ts` — add a new entry to `EVENTS` and it
 appears at `/events` and `/events/<slug>` with its own metadata, JSON-LD, and
 booking form. No database write is needed to publish an event.
 
+Events retire themselves. Anything whose `endsAt` has passed drops out of the
+listing into a "Past nights" section, leaves the sitemap, and stops accepting
+bookings — the booking form is replaced and both server actions reject late
+attempts. There is no status flag to remember to flip.
+
 ### How booking works
 
 Entry is complimentary and gated by promo code — the code is both the access
 key and the lead-capture mechanism. A code decides two things:
 
-Each code maps to one tier and a maximum number of passes per booking. The
-live codes are defined in `PROMO_CODES` in `lib/events.ts` and are deliberately
-not reproduced here.
+Promo codes live in the `promo_codes` table, not in source, so they can be
+added or retired without a redeploy and are not exposed by this repository.
+Manage them with:
+
+```bash
+npm run db:promos -- list shaam-e-ishq
+npm run db:promos -- add ISHQEXAMPLE shaam-e-ishq jalsa 10 "handed to partner X"
+npm run db:promos -- disable ISHQEXAMPLE
+```
+
+Each code maps to one tier and a per-booking pass cap. Codes are reusable by
+any number of people; the cap is not stock.
 
 Codes are reusable by any number of people. Baithak is capped at 500 seats in
 total (`TIERS.baithak.capacity`); Jalsa is uncapped. Capacity is enforced inside

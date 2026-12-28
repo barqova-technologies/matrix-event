@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { gateStats, type GateStats } from "@/lib/booking";
-import { EVENTS } from "@/lib/events";
+import { EVENTS, upcomingEvents } from "@/lib/events";
 import { isGateConfigured, isGateUnlocked } from "@/lib/gate";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function GatePage() {
-  const event = EVENTS.find((e) => e.status === "upcoming") ?? EVENTS[0];
+  const event = upcomingEvents()[0] ?? EVENTS[0];
   const configured = isGateConfigured();
   const unlocked = configured && (await isGateUnlocked());
 

@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:smoke": "node scripts/db-smoke.mjs",
+    "db:promos": "node scripts/db-promos.mjs",
     "seo-assets": "node scripts/seo-assets.mjs"
   },
   "dependencies": {

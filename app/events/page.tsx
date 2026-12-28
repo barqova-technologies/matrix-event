@@ -13,11 +13,14 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowRight } from "lucide-react";
 import { SITE } from "@/lib/constants";
 import {
-  EVENTS,
   formatEventDate,
   formatEventTime,
+  pastEvents,
+  upcomingEvents,
   type MatrixEvent,
 } from "@/lib/events";
+
+export const revalidate = 600;
 
 export const metadata: Metadata = {
   title: "Events",
@@ -34,7 +37,8 @@ export const metadata: Metadata = {
 };
 
 export default function EventsPage() {
-  const upcoming = EVENTS.filter((event) => event.status === "upcoming");
+  const upcoming = upcomingEvents();
+  const past = pastEvents();
 
   return (
     <>
@@ -94,6 +98,23 @@ export default function EventsPage() {
               ))}
             </div>
           )}
+
+          {past.length > 0 && (
+            <section className="mt-24">
+              <Reveal>
+                <h2 className="font-label text-xs tracking-[0.28em] text-muted-foreground uppercase">
+                  Past nights
+                </h2>
+              </Reveal>
+              <div className="mt-8 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+                {past.map((event, i) => (
+                  <Reveal key={event.slug} delay={i * 0.06}>
+                    <EventCard event={event} past />
+                  </Reveal>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </main>
 
@@ -102,10 +123,14 @@ export default function EventsPage() {
   );
 }
 
-function EventCard({ event }: { event: MatrixEvent }) {
+function EventCard({ event, past = false }: { event: MatrixEvent; past?: boolean }) {
   return (
     <Link href={`/events/${event.slug}`} className="group block h-full">
-      <Card className="h-full gap-0 overflow-hidden rounded-3xl p-0 transition-transform duration-500 ease-out-expo group-hover:-translate-y-1">
+      <Card
+        className={`h-full gap-0 overflow-hidden rounded-3xl p-0 transition-transform duration-500 ease-out-expo group-hover:-translate-y-1 ${
+          past ? "opacity-70 grayscale" : ""
+        }`}
+      >
         <div className="relative aspect-[4/5] overflow-hidden">
           <Image
             src={event.poster}
@@ -118,7 +143,7 @@ function EventCard({ event }: { event: MatrixEvent }) {
             variant="outline"
             className="absolute top-4 left-4 border-brass/40 bg-[#20070E]/85 font-label text-[0.6rem] tracking-[0.22em] text-brass-soft uppercase backdrop-blur"
           >
-            Free entry
+            {past ? "Ended" : "Free entry"}
           </Badge>
         </div>
 
@@ -145,7 +170,7 @@ function EventCard({ event }: { event: MatrixEvent }) {
           </div>
 
           <span className="mt-6 inline-flex items-center gap-2 font-label text-xs tracking-[0.18em] text-green-accent uppercase">
-            Claim a pass
+            {past ? "View details" : "Claim a pass"}
             <ArrowRight
               className="size-3.5 transition-transform duration-300 ease-out-expo group-hover:translate-x-1"
               aria-hidden

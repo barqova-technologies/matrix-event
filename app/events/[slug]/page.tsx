@@ -20,6 +20,7 @@ import {
   formatEventDate,
   formatEventTime,
   getEvent,
+  hasEnded,
   type MatrixEvent,
   type TierId,
 } from "@/lib/events";
@@ -82,6 +83,7 @@ export default async function EventPage({
   if (!event) notFound();
 
   const baithakLeft = await safeSeatsLeft(event.slug, "baithak");
+  const ended = hasEnded(event);
 
   return (
     <>
@@ -167,15 +169,23 @@ export default async function EventPage({
 
               <Reveal delay={0.2}>
                 <div className="mt-9 flex flex-wrap items-center gap-4">
-                  <Button asChild variant="brand" size="pill-lg">
-                    <a href="#book">
-                      <span className="sheen" aria-hidden />
-                      Claim your free pass
-                    </a>
-                  </Button>
-                  <span className="text-sm text-muted-foreground">
-                    Entry by promo code · no payment
-                  </span>
+                  {ended ? (
+                    <p className="font-label text-xs tracking-[0.22em] text-muted-foreground uppercase">
+                      This night has passed
+                    </p>
+                  ) : (
+                    <>
+                      <Button asChild variant="brand" size="pill-lg">
+                        <a href="#book">
+                          <span className="sheen" aria-hidden />
+                          Claim your free pass
+                        </a>
+                      </Button>
+                      <span className="text-sm text-muted-foreground">
+                        Entry by promo code · no payment
+                      </span>
+                    </>
+                  )}
                 </div>
               </Reveal>
             </div>
@@ -238,7 +248,31 @@ export default async function EventPage({
             </div>
 
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <BookingForm event={event} />
+              {ended ? (
+                <Card className="gap-0 rounded-3xl p-6 text-center sm:p-8">
+                  <p className="eyebrow">Closed</p>
+                  <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight">
+                    This night has passed
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Bookings for {event.title} are closed. Follow{" "}
+                    <a
+                      href={SITE.instagramHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline text-green-accent"
+                    >
+                      {SITE.instagram}
+                    </a>{" "}
+                    for the next one.
+                  </p>
+                  <Button asChild variant="brandOutline" size="pill-block" className="mt-6">
+                    <Link href="/events">See upcoming events</Link>
+                  </Button>
+                </Card>
+              ) : (
+                <BookingForm event={event} />
+              )}
             </div>
           </section>
         </div>

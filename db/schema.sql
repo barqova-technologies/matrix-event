@@ -30,3 +30,17 @@ create index if not exists bookings_created_at_idx
 
 create index if not exists bookings_checkin_idx
   on bookings (event_slug, checked_in_at);
+
+create table if not exists promo_codes (
+  code        text        primary key,
+  event_slug  text        not null,
+  tier        text        not null check (tier in ('baithak', 'jalsa')),
+  max_tickets integer     not null check (max_tickets between 1 and 50),
+  active      boolean     not null default true,
+  note        text,
+  created_at  timestamptz not null default now()
+);
+
+create index if not exists promo_codes_event_idx
+  on promo_codes (event_slug)
+  where active;

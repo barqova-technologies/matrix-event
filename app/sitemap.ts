@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/constants";
-import { EVENTS } from "@/lib/events";
+import { upcomingEvents } from "@/lib/events";
+
+export const revalidate = 3600;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -18,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...EVENTS.filter((event) => event.status === "upcoming").map((event) => ({
+    ...upcomingEvents().map((event) => ({
       url: `${SITE.canonical}/events/${event.slug}`,
       lastModified: now,
       changeFrequency: "daily" as const,

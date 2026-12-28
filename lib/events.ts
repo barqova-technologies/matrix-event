@@ -29,7 +29,6 @@ export type MatrixEvent = {
   poster: string;
   posterAlt: string;
   tiers: Tier[];
-  status: "upcoming" | "past";
 };
 
 export const TIERS: Record<TierId, Tier> = {
@@ -59,32 +58,6 @@ export const TIERS: Record<TierId, Tier> = {
   },
 };
 
-export type PromoCode = {
-  code: string;
-  tier: TierId;
-  maxTickets: number;
-};
-
-export const PROMO_CODES: PromoCode[] = [
-  { code: "ISHQJALSA50", tier: "jalsa", maxTickets: 5 },
-  { code: "ISHQJALSA100", tier: "jalsa", maxTickets: 10 },
-  { code: "ISHQJALSA200", tier: "jalsa", maxTickets: 20 },
-  { code: "ISHQJALSA", tier: "jalsa", maxTickets: 50 },
-  { code: "ISHQBAITHAK50", tier: "baithak", maxTickets: 5 },
-  { code: "ISHQBAITHAK100", tier: "baithak", maxTickets: 10 },
-  { code: "ISHQBAITHAK200", tier: "baithak", maxTickets: 20 },
-  { code: "ISHQBAITHAK500", tier: "baithak", maxTickets: 50 },
-];
-
-export function normalisePromo(input: string): string {
-  return input.trim().toUpperCase().replace(/\s+/g, "");
-}
-
-export function findPromo(input: string): PromoCode | null {
-  const code = normalisePromo(input);
-  return PROMO_CODES.find((p) => p.code === code) ?? null;
-}
-
 export const EVENTS: MatrixEvent[] = [
   {
     slug: "shaam-e-ishq",
@@ -112,9 +85,24 @@ export const EVENTS: MatrixEvent[] = [
     posterAlt:
       "Shaam-e-Ishq Sufi Night poster — Mehfil-e-Haseen live at UP Darshan Park, Lucknow, 2 January 2027",
     tiers: [TIERS.baithak, TIERS.jalsa],
-    status: "upcoming",
   },
 ];
+
+export function hasEnded(event: MatrixEvent, now: Date = new Date()): boolean {
+  return new Date(event.endsAt).getTime() < now.getTime();
+}
+
+export function upcomingEvents(now: Date = new Date()): MatrixEvent[] {
+  return EVENTS.filter((event) => !hasEnded(event, now)).sort(
+    (a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime(),
+  );
+}
+
+export function pastEvents(now: Date = new Date()): MatrixEvent[] {
+  return EVENTS.filter((event) => hasEnded(event, now)).sort(
+    (a, b) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime(),
+  );
+}
 
 export function getEvent(slug: string): MatrixEvent | null {
   return EVENTS.find((e) => e.slug === slug.toLowerCase()) ?? null;

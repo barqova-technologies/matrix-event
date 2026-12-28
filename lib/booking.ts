@@ -1,6 +1,7 @@
 import "server-only";
 import { sql } from "@/lib/db";
-import { TIERS, findPromo, getEvent, type TierId } from "@/lib/events";
+import { TIERS, getEvent, type TierId } from "@/lib/events";
+import { getPromo } from "@/lib/promos";
 
 export type BookingRecord = {
   id: number;
@@ -117,7 +118,7 @@ export async function createBooking(input: BookingInput): Promise<CreateBookingR
   const event = getEvent(input.eventSlug);
   if (!event) return { ok: false, errors: { form: "That event is no longer open." } };
 
-  const promo = findPromo(input.promoCode);
+  const promo = await getPromo(input.eventSlug, input.promoCode);
   if (!promo) {
     return { ok: false, errors: { promoCode: "That promo code isn't valid." } };
   }

@@ -6,7 +6,8 @@ import {
   seatsLeft,
   type FieldErrors,
 } from "@/lib/booking";
-import { TIERS, findPromo, getEvent, type TierId } from "@/lib/events";
+import { TIERS, getEvent, hasEnded, type TierId } from "@/lib/events";
+import { getPromo } from "@/lib/promos";
 import { sendTicketEmail } from "@/lib/mailer";
 import { toTicketView, type TicketView } from "@/lib/ticket-view";
 
@@ -39,12 +40,15 @@ export async function applyPromo(
 ): Promise<PromoState> {
   const event = getEvent(eventSlug);
   if (!event) return { status: "invalid", error: "That event is not open." };
+  if (hasEnded(event)) {
+    return { status: "invalid", error: "Bookings for this night are closed." };
+  }
 
   if (!rawCode.trim()) {
     return { status: "invalid", error: "Enter the promo code you were given." };
   }
 
-  const promo = findPromo(rawCode);
+  const promo = await getPromo(event.slug, rawCode);
   if (!promo) {
     return {
       status: "invalid",
@@ -87,6 +91,12 @@ export async function submitBooking(
   const event = getEvent(eventSlug);
   if (!event) {
     return { status: "error", errors: { form: "That event is not open." } };
+  }
+  if (hasEnded(event)) {
+    return {
+      status: "error",
+      errors: { form: "Bookings for this night are closed." },
+    };
   }
 
   const result = await createBooking({

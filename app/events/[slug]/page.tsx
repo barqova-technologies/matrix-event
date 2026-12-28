@@ -5,8 +5,8 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import AmbienceScroll from "@/components/AmbienceScroll";
 import { Button } from "@/components/ui/button";
+import { Lock } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
@@ -301,23 +301,32 @@ function TierCard({
   const soldOut = seatsLeft !== null && seatsLeft <= 0;
 
   return (
-    <Card className="flex h-full flex-col gap-0 rounded-2xl p-6">
+    <div className="flex h-full cursor-default flex-col rounded-xl border border-border/60 border-l-[3px] border-l-brass/50 bg-[var(--surface)]/40 p-6 select-none">
       <div className="flex items-baseline justify-between gap-3">
-        <h4 className="font-display text-xl font-extrabold tracking-tight">{tier.name}</h4>
+        <h4 className="font-display text-xl font-extrabold tracking-tight">
+          {tier.name}
+        </h4>
         <span className="font-label text-xs tracking-wider text-muted-foreground uppercase line-through">
           ₹{tier.faceValue}
         </span>
       </div>
 
-      <Badge className="mt-2 w-fit font-label text-[0.6rem] tracking-[0.2em] uppercase">
-        Free with code
-      </Badge>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{tier.blurb}</p>
+      <p className="mt-2 flex items-center gap-1.5 font-label text-[0.6rem] tracking-[0.18em] text-muted-foreground uppercase">
+        <Lock className="size-3 text-brass" aria-hidden />
+        Set by your code
+      </p>
+
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        {tier.blurb}
+      </p>
 
       <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
         {tier.perks.map((perk) => (
           <li key={perk} className="flex gap-2.5">
-            <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-brass" aria-hidden />
+            <span
+              className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-brass"
+              aria-hidden
+            />
             {perk}
           </li>
         ))}
@@ -331,7 +340,7 @@ function TierCard({
           </p>
         </>
       )}
-    </Card>
+    </div>
   );
 }
 

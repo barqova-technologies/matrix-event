@@ -92,24 +92,8 @@ export async function getBookingByCode(code: string): Promise<BookingRecord | nu
   return rows[0] ?? null;
 }
 
-async function findExisting(
-  eventSlug: string,
-  tier: TierId,
-  mobile: string,
-): Promise<BookingRecord | null> {
-  const rows = (await sql`
-    select * from bookings
-     where event_slug = ${eventSlug}
-       and tier = ${tier}
-       and mobile = ${mobile}
-       and status = 'confirmed'
-     limit 1
-  `) as BookingRecord[];
-  return rows[0] ?? null;
-}
-
 export type CreateBookingResult =
-  | { ok: true; booking: BookingRecord; alreadyBooked: boolean }
+  | { ok: true; booking: BookingRecord }
   | { ok: false; errors: FieldErrors };
 
 export async function createBooking(input: BookingInput): Promise<CreateBookingResult> {
@@ -158,48 +142,56 @@ export async function createBooking(input: BookingInput): Promise<CreateBookingR
     };
   }
 
-  try {
-    const rows = (await sql`
-      insert into bookings
-        (code, event_slug, tier, quantity, promo_code,
-         full_name, mobile, email, organisation)
-      select ${randomCode(event.slug)}, ${event.slug}, ${tier}, ${quantity}, ${promo.code},
-             ${fullName}, ${mobile}, ${email}, ${organisation || null}
-       where ${capacity}::int is null
-          or (select coalesce(sum(quantity), 0)
-                from bookings
-               where event_slug = ${event.slug}
-                 and tier = ${tier}
-                 and status = 'confirmed') + ${quantity} <= ${capacity}::int
-      returning *
-    `) as BookingRecord[];
+  // `code` is the only unique column left, so a unique violation now means
+  // two random codes collided rather than a guest booking twice. Draw a new
+  // one and try again instead of handing back somebody else's ticket.
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const rows = (await sql`
+        insert into bookings
+          (code, event_slug, tier, quantity, promo_code,
+           full_name, mobile, email, organisation)
+        select ${randomCode(event.slug)}, ${event.slug}, ${tier}, ${quantity}, ${promo.code},
+               ${fullName}, ${mobile}, ${email}, ${organisation || null}
+         where ${capacity}::int is null
+            or (select coalesce(sum(quantity), 0)
+                  from bookings
+                 where event_slug = ${event.slug}
+                   and tier = ${tier}
+                   and status = 'confirmed') + ${quantity} <= ${capacity}::int
+        returning *
+      `) as BookingRecord[];
 
-    const booking = rows[0];
-    if (!booking) {
-      const left = await seatsLeft(event.slug, tier);
+      const booking = rows[0];
+      if (!booking) {
+        const left = await seatsLeft(event.slug, tier);
+        return {
+          ok: false,
+          errors: {
+            quantity:
+              left && left > 0
+                ? `Not enough ${TIERS[tier].name} seats left for that many passes. Try fewer.`
+                : `${TIERS[tier].name} is fully booked.`,
+          },
+        };
+      }
+
+      return { ok: true, booking };
+    } catch (error) {
+      if (isUniqueViolation(error)) continue;
+      console.error("createBooking failed", error);
       return {
         ok: false,
-        errors: {
-          quantity:
-            left && left > 0
-              ? `Not enough ${TIERS[tier].name} seats left for that many passes. Try fewer.`
-              : `${TIERS[tier].name} is fully booked.`,
-        },
+        errors: { form: "Something went wrong saving your booking. Please try again." },
       };
     }
-
-    return { ok: true, booking, alreadyBooked: false };
-  } catch (error) {
-    if (isUniqueViolation(error)) {
-      const existing = await findExisting(event.slug, tier, mobile!);
-      if (existing) return { ok: true, booking: existing, alreadyBooked: true };
-    }
-    console.error("createBooking failed", error);
-    return {
-      ok: false,
-      errors: { form: "Something went wrong saving your booking. Please try again." },
-    };
   }
+
+  console.error("createBooking exhausted ticket code attempts", event.slug, tier);
+  return {
+    ok: false,
+    errors: { form: "Something went wrong saving your booking. Please try again." },
+  };
 }
 
 function isUniqueViolation(error: unknown): boolean {

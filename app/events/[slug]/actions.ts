@@ -30,7 +30,6 @@ export type BookingState =
   | {
       status: "success";
       ticket: TicketView;
-      alreadyBooked: boolean;
       emailSent: boolean;
     };
 
@@ -111,16 +110,15 @@ export async function submitBooking(
 
   if (!result.ok) return { status: "error", errors: result.errors };
 
-  const { sent } = result.alreadyBooked
-    ? { sent: false }
-    : await sendTicketEmail(result.booking, event);
+  // Every booking gets its own ticket and its own email, including a
+  // guest booking the same tier again.
+  const { sent } = await sendTicketEmail(result.booking, event);
 
   revalidatePath(`/events/${event.slug}`);
 
   return {
     status: "success",
     ticket: toTicketView(result.booking),
-    alreadyBooked: result.alreadyBooked,
     emailSent: sent,
   };
 }

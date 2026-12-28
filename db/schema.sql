@@ -17,7 +17,12 @@ create table if not exists bookings (
   created_at    timestamptz not null default now()
 );
 
-create unique index if not exists bookings_one_per_mobile_idx
+-- A guest may book as often as they like, including the same tier twice,
+-- and each booking is its own ticket. Dropped by name for databases
+-- created while one booking per number per tier was the rule.
+drop index if exists bookings_one_per_mobile_idx;
+
+create index if not exists bookings_mobile_idx
   on bookings (event_slug, tier, mobile)
   where status = 'confirmed';
 

@@ -96,8 +96,10 @@ any number of people; the cap is not stock.
 
 Codes are reusable by any number of people. Baithak is capped at 500 seats in
 total (`TIERS.baithak.capacity`); Jalsa is uncapped. Capacity is enforced inside
-the `INSERT`, so simultaneous bookings cannot oversell. One phone number may
-hold one confirmed booking per tier; booking again returns the original ticket.
+the `INSERT`, so simultaneous bookings cannot oversell. A guest may book as
+often as they like, the same tier included, and each booking is its own ticket
+with its own code and its own confirmation email. Seat capacity and the code's
+per-booking pass cap are the only limits.
 
 To change codes, prices, caps, or seating copy, edit `PROMO_CODES` and `TIERS`
 in `lib/events.ts` and redeploy. Nothing is stored in the database.

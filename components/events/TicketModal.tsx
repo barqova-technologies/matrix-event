@@ -19,18 +19,22 @@ export default function TicketModal({
   open,
   ticket,
   event,
-  alreadyBooked,
   emailSent,
   onClose,
 }: {
   open: boolean;
   ticket: TicketView | null;
   event: MatrixEvent;
-  alreadyBooked: boolean;
   emailSent: boolean;
   onClose: () => void;
 }) {
   if (!ticket) return null;
+
+  // Every booking is a fresh ticket now, so the only thing left to say is
+  // whether the email made it out.
+  const description = emailSent
+    ? `A copy is on its way to ${ticket.email}.`
+    : "We could not email this pass. Screenshot it and keep it handy for the gate.";
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -41,15 +45,11 @@ export default function TicketModal({
           </span>
 
           <DialogTitle className="mt-4 font-display text-2xl font-extrabold tracking-tight">
-            {alreadyBooked ? "You're already on the list" : "You're in."}
+            You&rsquo;re in.
           </DialogTitle>
 
           <DialogDescription className="mx-auto max-w-xs text-sm leading-relaxed">
-            {alreadyBooked
-              ? "This number already has a pass for this tier. Here it is again."
-              : emailSent
-                ? `A copy is on its way to ${ticket.email}.`
-                : "Screenshot this ticket and keep it handy for the gate."}
+            {description}
           </DialogDescription>
         </DialogHeader>
 

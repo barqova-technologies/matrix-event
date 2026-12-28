@@ -318,7 +318,6 @@ export default function BookingForm({
           open={modalOpen}
           ticket={state.ticket}
           event={event}
-          alreadyBooked={state.alreadyBooked}
           emailSent={state.emailSent}
           onClose={() => {
             setModalOpen(false);
